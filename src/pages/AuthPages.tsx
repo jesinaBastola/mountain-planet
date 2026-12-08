@@ -14,7 +14,7 @@ import { AuthError } from '../lib/auth';
 /* ------------------------------------------------------------------ shared pieces */
 
 const input = (bad?: boolean) =>
-  `h-12 w-full rounded-xl border bg-[#F3F7FB] pl-11 pr-4 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:bg-white focus:ring-4 ${bad ? 'border-red-400 focus:ring-red-100' : 'border-transparent focus:border-[#2A86D6] focus:ring-[#2A86D6]/15'}`;
+  `h-12 w-full rounded-xl border bg-[#F3F7FB] pl-11 pr-4 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:bg-surface focus:ring-4 ${bad ? 'border-red-400 focus:ring-red-100' : 'border-transparent focus:border-brand-bright focus:ring-brand-bright/15'}`;
 const labelCls = 'mb-1.5 block text-[13px] font-semibold text-ink-soft';
 
 /** Only allow redirects inside this website. */
@@ -28,7 +28,7 @@ function Field({ id, label, type = 'text', value, onChange, error, autoComplete,
     <div>
       <label htmlFor={id} className={labelCls}>{label} {optional && <span className="font-normal text-muted">(optional)</span>}</label>
       <div className="relative">
-        <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2A86D6]" />
+        <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-bright" />
         <input id={id} type={type} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} required={!optional}
           aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={input(!!error)} />
       </div>
@@ -43,11 +43,11 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, hint }
     <div>
       <label htmlFor={id} className={labelCls}>{label}</label>
       <div className="relative">
-        <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2A86D6]" />
+        <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-bright" />
         <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} required
           aria-invalid={!!error} aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined} className={`${input(!!error)} !pr-12`} />
         <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'}
-          className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-white hover:text-ink">
+          className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-surface hover:text-ink">
           {show ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
         </button>
       </div>
@@ -59,7 +59,7 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, hint }
 function Submit({ busy, children }: { busy: boolean; children: ReactNode }) {
   return (
     <motion.button type="submit" disabled={busy} whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}
-      className="mx-auto flex h-12 w-full max-w-[240px] items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#F7941D] to-[#EE6A12] text-[15px] font-bold uppercase tracking-wider text-white shadow-[0_12px_24px_-12px_rgba(238,106,18,.8)] disabled:opacity-70">
+      className="mx-auto flex h-12 w-full max-w-[240px] items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-deep text-[15px] font-bold uppercase tracking-wider text-white shadow-[0_12px_24px_-12px_rgba(238,106,18,.8)] disabled:opacity-70">
       {busy && <Loader2 className="h-5 w-5 animate-spin" />} {children}
     </motion.button>
   );
@@ -83,7 +83,7 @@ function PanelArt({ img }: { img: string }) {
         <motion.img key={img} src={img} alt="" initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1.04 }} exit={{ opacity: 0 }}
           transition={{ duration: 1.1, ease: 'easeOut' }} className="absolute inset-0 h-full w-full object-cover" />
       </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0F4C8A]/90 via-[#1A5FA8]/75 to-[#2A86D6]/55" />
+      <div className="absolute inset-0 bg-gradient-to-br from-night/90 via-brand/75 to-brand-bright/55" />
       {/* prayer flags */}
       <svg viewBox="0 0 400 60" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-14 w-full" aria-hidden="true">
         <path d="M0 6 Q200 46 400 6" stroke="#fff" strokeOpacity=".5" strokeWidth="1.2" fill="none" />
@@ -133,7 +133,7 @@ function PanelText({ title, text, cta, onCta }: { title: string; text: string; c
       className="relative flex h-full flex-col items-center justify-center px-10 text-center text-white">
       <h2 className="text-[34px] font-bold tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,.25)]">{title}</h2>
       <p className="mt-3 max-w-[300px] text-[15px] leading-relaxed text-white/90">{text}</p>
-      <button type="button" onClick={onCta} className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-white px-9 py-3 text-[14px] font-bold uppercase tracking-wider transition hover:bg-white hover:text-[#1A5FA8]">
+      <button type="button" onClick={onCta} className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-white px-9 py-3 text-[14px] font-bold uppercase tracking-wider transition hover:bg-surface hover:text-brand">
         {cta} <ArrowRight className="h-4 w-4" />
       </button>
     </motion.div>
@@ -164,11 +164,11 @@ function LoginForm({ next }: { next: string }) {
   };
   return (
     <form onSubmit={submit} noValidate className="mx-auto w-full max-w-[360px] space-y-4">
-      <h1 className="text-center text-[32px] font-bold tracking-tight text-[#1A5FA8]">Log in</h1>
+      <h1 className="text-center text-[32px] font-bold tracking-tight text-brand">Log in</h1>
       <p className="!mt-1 text-center text-[14px] text-muted">Welcome back to Mountain Planet Nepal</p>
       <Field id="login-email" label="Email" type="email" icon={Mail} value={email} onChange={setEmail} autoComplete="email" />
       <PasswordField id="login-password" label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
-      <div className="text-right"><Link to="/forgot-password" className="text-sm font-semibold text-[#1A5FA8] hover:underline">Forgot your password?</Link></div>
+      <div className="text-right"><Link to="/forgot-password" className="text-sm font-semibold text-brand hover:underline">Forgot your password?</Link></div>
       {error && <Alert>{error}</Alert>}
       <Submit busy={busy}>Log in</Submit>
     </form>
@@ -208,8 +208,8 @@ function RegisterForm({ next }: { next: string }) {
   if (confirmSent) {
     return (
       <div role="status" className="mx-auto w-full max-w-[360px] text-center">
-        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sky text-[#1A5FA8]"><Mail className="h-8 w-8" /></span>
-        <h1 className="mt-5 text-[28px] font-bold tracking-tight text-[#1A5FA8]">Check your email</h1>
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sky text-brand"><Mail className="h-8 w-8" /></span>
+        <h1 className="mt-5 text-[28px] font-bold tracking-tight text-brand">Check your email</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">We sent a link to <b className="text-ink">{confirmSent}</b>. {partner
           ? <>Open it to confirm your email. It brings you straight back to <b className="text-ink">your partner application</b>.</>
           : <>Open it to confirm your account, then you can log in on the website and in the Mountain Planet app.</>}</p>
@@ -221,7 +221,7 @@ function RegisterForm({ next }: { next: string }) {
 
   return (
     <form onSubmit={submit} noValidate className="mx-auto w-full max-w-[360px] space-y-3.5">
-      <h1 className="text-center text-[32px] font-bold tracking-tight text-[#1A5FA8]">{partner ? 'Partner sign-up' : 'Create account'}</h1>
+      <h1 className="text-center text-[32px] font-bold tracking-tight text-brand">{partner ? 'Partner sign-up' : 'Create account'}</h1>
       <p className="!mt-1 text-center text-[14px] text-muted">{partner ? 'Step 1 of 6: create your login, then fill in your application' : 'Save trips and track your enquiries'}</p>
       <Field id="reg-name" label="Full name" value={f.name} onChange={upd('name')} error={errors.name} autoComplete="name" />
       <Field id="reg-email" label="Email" type="email" icon={Mail} value={f.email} onChange={upd('email')} error={errors.email} autoComplete="email" />
@@ -251,10 +251,10 @@ function useWide() {
 
 function Backdrop({ children }: { children: ReactNode }) {
   return (
-    <div className="relative -mb-24 overflow-hidden bg-gradient-to-br from-[#EAF4FD] via-[#F5F8FB] to-[#FFF4EA] pb-24">
+    <div className="relative -mb-24 overflow-hidden bg-gradient-to-br from-[#EAF4FD] via-canvas to-canvas pb-24">
       {/* soft background shapes in brand colours */}
-      <div className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-[#2A86D6]/10 blur-2xl" aria-hidden />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-[380px] w-[380px] rounded-full bg-[#F7941D]/10 blur-2xl" aria-hidden />
+      <div className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-brand-bright/10 blur-2xl" aria-hidden />
+      <div className="pointer-events-none absolute -right-24 bottom-0 h-[380px] w-[380px] rounded-full bg-sun/10 blur-2xl" aria-hidden />
       <div className="relative mx-auto w-full max-w-[1040px] px-4 pt-8 sm:px-6 md:pt-12">{children}</div>
     </div>
   );
@@ -282,7 +282,7 @@ export function AuthSlider() {
       {/* desktop and tablet: both forms + sliding panel */}
       {wide ? (
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative h-[660px] overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-35px_rgba(15,76,138,.45)] ring-1 ring-line md:block">
+        className="relative h-[660px] overflow-hidden rounded-[28px] bg-surface shadow-[0_40px_80px_-35px_rgba(15,76,138,.45)] ring-1 ring-line md:block">
         <div className={`absolute inset-y-0 left-0 flex w-1/2 items-center px-10 transition-opacity duration-300 ${mode === 'login' ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={mode !== 'login'} inert={mode !== 'login' ? true : undefined}>
           <Logo />
           <LoginForm next={next} />
@@ -310,7 +310,7 @@ export function AuthSlider() {
       ) : (
 
       /* phones: one form with a photo header */
-      <div className="overflow-hidden rounded-[24px] bg-white shadow-card ring-1 ring-line">
+      <div className="overflow-hidden rounded-[24px] bg-surface shadow-card ring-1 ring-line">
         <div className="relative h-40">
           <PanelArt img={mode === 'login' ? PHOTOS.login : PHOTOS.register} />
           <div className="relative flex h-full flex-col items-center justify-end pb-5 text-white">
@@ -324,7 +324,7 @@ export function AuthSlider() {
             </motion.div>
           </AnimatePresence>
           <p className="mt-6 text-center text-sm text-ink-soft">
-            {mode === 'login' ? <>New here? <button type="button" onClick={() => go('register')} className="font-semibold text-[#1A5FA8]">Create an account</button></> : <>Already a member? <button type="button" onClick={() => go('login')} className="font-semibold text-[#1A5FA8]">Log in</button></>}
+            {mode === 'login' ? <>New here? <button type="button" onClick={() => go('register')} className="font-semibold text-brand">Create an account</button></> : <>Already a member? <button type="button" onClick={() => go('login')} className="font-semibold text-brand">Log in</button></>}
           </p>
         </div>
       </div>
@@ -341,11 +341,11 @@ function Shell({ title, sub, children, panelTitle, panelText }: { title: string;
   return (
     <Backdrop>
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-        className="relative grid overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-35px_rgba(15,76,138,.45)] ring-1 ring-line md:min-h-[560px] md:grid-cols-2">
+        className="relative grid overflow-hidden rounded-[28px] bg-surface shadow-[0_40px_80px_-35px_rgba(15,76,138,.45)] ring-1 ring-line md:min-h-[560px] md:grid-cols-2">
         <section className="relative flex items-center px-6 py-10 sm:px-10 md:pt-20">
           <div className="hidden md:block"><Logo /></div>
           <div className="mx-auto w-full max-w-[360px]">
-            <h1 className="text-center text-[30px] font-bold tracking-tight text-[#1A5FA8]">{title}</h1>
+            <h1 className="text-center text-[30px] font-bold tracking-tight text-brand">{title}</h1>
             <p className="mt-1 text-center text-[14px] text-muted">{sub}</p>
             <div className="mt-7">{children}</div>
           </div>
@@ -363,7 +363,7 @@ function Shell({ title, sub, children, panelTitle, panelText }: { title: string;
 function Disabled() {
   return (
     <Shell title="Accounts are off" sub="This version of the website runs without the booking backend." panelTitle="Plan with us" panelText="You can still plan a trip with us on WhatsApp or by email.">
-      <Link to="/plan" className="mx-auto block w-fit rounded-full bg-[#1A5FA8] px-6 py-3 font-semibold text-white">Plan your trip</Link>
+      <Link to="/plan" className="mx-auto block w-fit rounded-full bg-brand px-6 py-3 font-semibold text-white">Plan your trip</Link>
     </Shell>
   );
 }
@@ -405,7 +405,7 @@ export function ForgotPasswordPage() {
           <Submit busy={busy}>Send link</Submit>
         </form>
       )}
-      <p className="mt-6 text-center text-sm md:hidden"><Link to="/login" className="font-semibold text-[#1A5FA8] hover:underline">Back to log in</Link></p>
+      <p className="mt-6 text-center text-sm md:hidden"><Link to="/login" className="font-semibold text-brand hover:underline">Back to log in</Link></p>
     </Shell>
   );
 }

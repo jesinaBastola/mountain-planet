@@ -5,6 +5,7 @@ import { PageBand, Title } from '../components/portal';
 import { FaqAccordion } from '../components/flightSections';
 import { TalkToExpert } from '../components/yatraSections';
 import { wrap } from '../lib/portal';
+import { useT } from '../i18n';
 
 /**
  * Practical information for Indian travellers. Rules (ID, currency, flights) change from time to time,
@@ -41,15 +42,16 @@ const FAQ = [
 ];
 
 export default function IndiaTravel() {
+  const tr = useT();
   useEffect(() => { document.title = 'Nepal Travel Guide for Indians: ID, Borders, Trains & Currency · Mountain Planet Nepal'; }, []);
   return (
-    <div className="-mb-24 bg-white pb-24">
-      <PageBand title="Nepal travel guide for Indian travellers" sub="Documents, border crossings, nearest railway stations, currency and the easiest ways to reach Nepal from India." crumbs={[{ label: 'Travel from India' }]} />
+    <div className="-mb-24 bg-surface pb-24">
+      <PageBand title={tr('page.india.title')} sub={tr('page.india.sub')} crumbs={[{ label: tr('nav.indiaTravel') }]} />
 
       <section aria-label="Key information" className={`${wrap} mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
         {POINTS.map(({ Icon, h, p }) => (
-          <div key={h} className="rounded-xl bg-white p-5 shadow-card ring-1 ring-line">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-sky text-[#1A5FA8]"><Icon className="h-5 w-5" /></span>
+          <div key={h} className="rounded-xl bg-surface p-5 shadow-card ring-1 ring-line">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-sky text-brand"><Icon className="h-5 w-5" /></span>
             <h2 className="mt-3 text-[17px] font-bold text-ink">{h}</h2>
             <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">{p}</p>
           </div>
@@ -60,7 +62,7 @@ export default function IndiaTravel() {
         <Title id="borders-title" sub="Main India–Nepal crossings, the nearest railway station on the Indian side, and where each leads">Border crossings and railway stations</Title>
         <div className="overflow-x-auto rounded-xl ring-1 ring-line">
           <table className="w-full min-w-[640px] text-left text-[14px]">
-            <thead className="bg-[#F5F8FB] text-[12px] uppercase tracking-wider text-muted">
+            <thead className="bg-canvas text-[12px] uppercase tracking-wider text-muted">
               <tr><th className="px-4 py-3">India side</th><th className="px-4 py-3">Nepal side</th><th className="px-4 py-3">Nearest railway station</th><th className="px-4 py-3">Best for</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -68,8 +70,8 @@ export default function IndiaTravel() {
                 <tr key={b.india}>
                   <td className="px-4 py-3 font-semibold text-ink">{b.india}</td>
                   <td className="px-4 py-3 text-ink">{b.nepal}</td>
-                  <td className="px-4 py-3 text-ink-soft"><span className="inline-flex items-center gap-1"><TrainFront className="h-3.5 w-3.5 text-[#1A5FA8]" /> {b.rail}</span></td>
-                  <td className="px-4 py-3 text-ink-soft"><span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-[#1A5FA8]" /> {b.good}</span></td>
+                  <td className="px-4 py-3 text-ink-soft"><span className="inline-flex items-center gap-1"><TrainFront className="h-3.5 w-3.5 text-brand" /> {b.rail}</span></td>
+                  <td className="px-4 py-3 text-ink-soft"><span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-brand" /> {b.good}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -77,7 +79,7 @@ export default function IndiaTravel() {
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link to="/yatra/muktinath-by-road-from-gorakhpur" className="inline-flex items-center gap-1.5 rounded-lg bg-[#2E2A7A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3A3594]">Muktinath by road from Gorakhpur <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/yatra/kailash-mansarovar-ex-nepalgunj" className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-canvas">Kailash from Nepalgunj <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/yatra/kailash-mansarovar-ex-nepalgunj" className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-canvas">Kailash from Nepalgunj <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

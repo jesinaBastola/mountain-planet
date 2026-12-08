@@ -19,7 +19,7 @@ function Decide({ actions, onDecide }: { actions: { id: string; label: string; t
   return (
     <div className="mt-4 border-t border-dashed border-line pt-4">
       <label className="block text-sm font-semibold text-ink">Note for the partner (needed when rejecting)
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} className="mt-1.5 h-20 w-full rounded-xl border border-line px-3 py-2 text-[15px] font-normal outline-none focus:border-[#2A86D6]" />
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} className="mt-1.5 h-20 w-full rounded-xl border border-line px-3 py-2 text-[15px] font-normal outline-none focus:border-brand-bright" />
       </label>
       {error && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{error}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ function PartnerDetail({ p, onDone }: { p: AdminPartner; onDone: () => void }) {
     ...(p.status === 'approved' ? [{ id: 'suspended', label: 'Suspend', tone: 'danger' as const, I: Pause }] : []),
   ];
   return (
-    <div className="mt-3 rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-line">
+    <div className="mt-3 rounded-xl bg-canvas p-4 ring-1 ring-line">
       <div className="grid gap-x-8 md:grid-cols-2">
         <div>
           <Row label="Owner">{p.owner_name}</Row><Row label="Phone">{p.phone}</Row><Row label="WhatsApp">{p.whatsapp}</Row><Row label="Email">{p.email}</Row>
@@ -82,8 +82,8 @@ function PartnerDetail({ p, onDone }: { p: AdminPartner; onDone: () => void }) {
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
           {docs.rows.map((d) => (
             <li key={d.id}>
-              <button type="button" onClick={() => view(d)} className="flex w-full items-center gap-2 rounded-lg bg-white px-3 py-2 text-left text-sm ring-1 ring-line hover:ring-[#2A86D6]">
-                <FileText className="h-4 w-4 shrink-0 text-[#1A5FA8]" /><span className="min-w-0 flex-1"><b className="block text-ink">{DOC_LABELS[d.doc_type]}</b><span className="block truncate text-muted">{d.file_name}</span></span><ExternalLink className="h-4 w-4 text-muted" />
+              <button type="button" onClick={() => view(d)} className="flex w-full items-center gap-2 rounded-lg bg-surface px-3 py-2 text-left text-sm ring-1 ring-line hover:ring-brand-bright">
+                <FileText className="h-4 w-4 shrink-0 text-brand" /><span className="min-w-0 flex-1"><b className="block text-ink">{DOC_LABELS[d.doc_type]}</b><span className="block truncate text-muted">{d.file_name}</span></span><ExternalLink className="h-4 w-4 text-muted" />
               </button>
             </li>
           ))}
@@ -108,7 +108,7 @@ export function ListingsPanel({ onChange }: { onChange: () => void }) {
         {rows?.map((l) => (
           <li key={l.slug} className="py-3">
             <button type="button" onClick={() => setOpen(open === l.slug ? null : l.slug)} aria-expanded={open === l.slug} className="flex w-full items-center gap-3 text-left">
-              {l.images[0] ? <img src={l.images[0]} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" /> : <span className="h-12 w-16 shrink-0 rounded-lg bg-[#EEF6FD]" />}
+              {l.images[0] ? <img src={l.images[0]} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" /> : <span className="h-12 w-16 shrink-0 rounded-lg bg-sky" />}
               <span className="min-w-0 flex-1"><b className="text-ink">{l.name}</b><span className="block text-sm capitalize text-muted">{l.kind} · {l.city} · by {l.partners?.business_name ?? 'partner'}</span></span>
               <Badge s={l.status} /><ChevronDown className={`h-5 w-5 text-muted transition ${open === l.slug ? 'rotate-180' : ''}`} />
             </button>
@@ -128,7 +128,7 @@ function ListingDetail({ l, onDone }: { l: AdminListing; onDone: () => void }) {
     ...(l.status === 'live' ? [{ id: 'paused', label: 'Hide (pause)', tone: 'danger' as const, I: Pause }] : []),
   ];
   return (
-    <div className="mt-3 rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-line">
+    <div className="mt-3 rounded-xl bg-canvas p-4 ring-1 ring-line">
       {l.images.length > 0 && (
         <ul className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {l.images.map((src) => <li key={src} className="shrink-0"><a href={src} target="_blank" rel="noreferrer"><img src={src} alt="" className="h-28 w-40 rounded-lg object-cover" /></a></li>)}
@@ -154,7 +154,7 @@ function ListingDetail({ l, onDone }: { l: AdminListing; onDone: () => void }) {
           {rooms.rows.map((r) => <li key={r.id} className="py-0.5">{r.name}: NPR {r.price_npr.toLocaleString()} / night · {r.units} room(s) · up to {r.max_guests} guests</li>)}
         </ul>
       )}
-      {l.status === 'live' && <a href={`/book/${l.slug}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#1A5FA8] underline">Open public page <ExternalLink className="h-3.5 w-3.5" /></a>}
+      {l.status === 'live' && <a href={`/book/${l.slug}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand underline">Open public page <ExternalLink className="h-3.5 w-3.5" /></a>}
       <Decide actions={actions} onDecide={async (id, note) => { await reviewListing(l.slug, id as 'live', note); onDone(); }} />
     </div>
   );

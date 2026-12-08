@@ -17,8 +17,8 @@ export default function YatraDetail() {
   const duration = `${p.nights} Night${p.nights === 1 ? '' : 's'} / ${p.days} Day${p.days === 1 ? '' : 's'}`;
 
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
-      <div className="border-b border-line bg-white">
+    <div className="-mb-24 bg-canvas pb-24">
+      <div className="border-b border-line bg-surface">
         <div className={`${wrap} py-5`}>
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-muted">
             <Link to="/" className="hover:text-ink">Home</Link><ChevronRight className="h-3.5 w-3.5" />
@@ -36,14 +36,14 @@ export default function YatraDetail() {
       <div className={`${wrap} mt-6 grid gap-6 lg:grid-cols-[1fr_340px]`}>
         <div className="min-w-0 space-y-5">
           <Photo slug={p.photo} alt={p.title} className="aspect-[16/9] rounded-2xl shadow-card" />
-          <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6">
+          <section className="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line sm:p-6">
             <h2 className="text-lg font-bold text-ink">About this yatra</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{p.about}</p>
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
               {p.highlights.map((h) => <li key={h} className="flex gap-2 text-[15px] text-ink-soft"><Check className="mt-0.5 h-4 w-4 shrink-0 text-forest" /> {h}</li>)}
             </ul>
           </section>
-          <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6">
+          <section className="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line sm:p-6">
             <h2 className="text-lg font-bold text-ink">Day-by-day outline</h2>
             <ol className="mt-4 space-y-0">
               {p.outline.map((d, i) => (
@@ -59,7 +59,7 @@ export default function YatraDetail() {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6">
+          <div className="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line sm:p-6">
             <p className="text-xs text-muted">{duration}</p>
             <p className="mt-1 text-[26px] font-bold text-ink">{p.price ? `US$${p.price.toLocaleString()}` : 'Price on request'}</p>
             <p className="text-xs text-muted">{p.price ? 'per person' : 'Tell us your dates and group size for a quote'}</p>

@@ -9,8 +9,8 @@ import { wrap } from '../lib/portal';
 import { myBookings, myEnquiries, acceptBooking, cancelBooking, startPayment, type Booking, type MyEnquiry } from '../lib/backend';
 import { errorText } from '../lib/supabase';
 
-const input = 'mt-1.5 h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink outline-none focus:border-[#2A86D6] focus:ring-4 focus:ring-[#2A86D6]/15';
-const card = 'rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6';
+const input = 'mt-1.5 h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[15px] text-ink outline-none focus:border-brand-bright focus:ring-4 focus:ring-brand-bright/15';
+const card = 'rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line sm:p-6';
 const msg = (e: unknown) => (e instanceof AuthError ? e.message : errorText(e));
 const date = (d: string) => new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -25,7 +25,7 @@ export default function Account() {
   useEffect(() => { document.title = 'My account · Mountain Planet Nepal'; }, []);
 
   if (!enabled) return <Navigate to="/" replace />;
-  if (loading) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-[#1A5FA8]" /></div>;
+  if (loading) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-brand" /></div>;
   if (!user) return <Navigate to="/login?next=/account" replace />;
 
   const tabs: { id: Tab; label: string; Icon: typeof Heart }[] = [
@@ -37,8 +37,8 @@ export default function Account() {
   ];
 
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
-      <section className="bg-gradient-to-r from-[#1A5FA8] via-[#2A7FCC] to-[#45AFE6] text-white">
+    <div className="-mb-24 bg-canvas pb-24">
+      <section className="bg-gradient-to-r from-brand via-brand-bright to-accent text-white">
         <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-7`}>
           <div className="flex items-center gap-4">
             {user.avatarUrl
@@ -59,7 +59,7 @@ export default function Account() {
         <nav aria-label="Account sections" className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0">
           {tabs.map(({ id, label, Icon }) => (
             <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-              className={`flex shrink-0 items-center gap-2.5 rounded-xl px-4 py-3 text-left text-[15px] font-semibold transition ${tab === id ? 'bg-white text-[#1A5FA8] shadow-card ring-1 ring-line' : 'text-ink-soft hover:bg-white/70'}`}>
+              className={`flex shrink-0 items-center gap-2.5 rounded-xl px-4 py-3 text-left text-[15px] font-semibold transition ${tab === id ? 'bg-surface text-brand shadow-card ring-1 ring-line' : 'text-ink-soft hover:bg-white/70'}`}>
               <Icon className="h-[18px] w-[18px]" /> {label}
             </button>
           ))}
@@ -108,12 +108,12 @@ function SavedTrips() {
         <div className={`${card} text-center`}>
           <Heart className="mx-auto h-9 w-9 text-forest" />
           <p className="mt-3 text-ink-soft">Tap <b className="text-ink">Save</b> on any package and it appears here, on the website and in the app.</p>
-          <Link to="/explore" className="mt-4 inline-block rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white">Browse holidays</Link>
+          <Link to="/explore" className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">Browse holidays</Link>
         </div>
       ) : (
         <>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{items.map((t) => <li key={t.slug} className="flex"><TourCard t={t} className="w-full" /></li>)}</ul>
-          <Link to={`/plan?tour=${items.map((t) => t.slug).join(',')}`} className="mt-5 inline-block rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] px-5 py-3 font-bold text-white">Get one quote for all saved trips</Link>
+          <Link to={`/plan?tour=${items.map((t) => t.slug).join(',')}`} className="mt-5 inline-block rounded-xl bg-brand hover:bg-brand-deep px-5 py-3 font-bold text-white">Get one quote for all saved trips</Link>
         </>
       )}
     </section>
@@ -124,9 +124,9 @@ function SavedTrips() {
 
 const KIND: Record<string, string> = { hotel: 'Hotel', homestay: 'Homestay', cab: 'Car / transfer', flight: 'Flight', ticket: 'Activity' };
 const STATUS: Record<Booking['status'], { label: string; cls: string; help: string }> = {
-  requested: { label: 'Requested', cls: 'bg-[#FFF1E6] text-[#C2410C]', help: 'We are checking availability and will send you a price.' },
+  requested: { label: 'Requested', cls: 'bg-[#FDF3E3] text-[#9A5B12] dark:bg-[#2A2112] dark:text-[#F0C27A]', help: 'We are checking availability and will send you a price.' },
   quoted: { label: 'Price sent', cls: 'bg-lavender text-lavender-deep', help: 'Check the price below and accept it to continue.' },
-  accepted: { label: 'Awaiting payment', cls: 'bg-sky text-[#1A5FA8]', help: 'You accepted the price. Pay to confirm your booking.' },
+  accepted: { label: 'Awaiting payment', cls: 'bg-sky text-brand', help: 'You accepted the price. Pay to confirm your booking.' },
   paid: { label: 'Paid', cls: 'bg-sage text-forest-deep', help: 'Payment received. We will confirm shortly.' },
   confirmed: { label: 'Confirmed', cls: 'bg-sage text-forest-deep', help: 'All set. We look forward to hosting you.' },
   cancelled: { label: 'Cancelled', cls: 'bg-canvas text-muted', help: '' },
@@ -157,9 +157,9 @@ function MyBookings() {
       {!items && !error && <div className="shimmer h-28 rounded-2xl" />}
       {items && items.length === 0 && (
         <div className={`${card} text-center`}>
-          <Hotel className="mx-auto h-9 w-9 text-[#1A5FA8]" />
+          <Hotel className="mx-auto h-9 w-9 text-brand" />
           <p className="mt-3 text-ink-soft">No bookings yet. Book a stay or send a hotel, car or flight request while logged in and it appears here.</p>
-          <Link to="/stays" className="mt-4 inline-block rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white">Find a stay</Link>
+          <Link to="/stays" className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">Find a stay</Link>
         </div>
       )}
       {items && items.length > 0 && (
@@ -190,18 +190,18 @@ function MyBookings() {
                 {(b.team_note || b.partner_note) && <p className="mt-2 rounded-xl bg-canvas p-3 text-[14px] text-ink-soft"><b className="text-ink">Note from us:</b> {b.team_note || b.partner_note}</p>}
                 <div className="mt-4 flex flex-wrap gap-2">
                   {b.status === 'quoted' && (
-                    <button type="button" disabled={busy === b.id} onClick={() => act(b.id, () => acceptBooking(b.id))} className="rounded-xl bg-[#1A5FA8] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164f8d] disabled:opacity-60">Accept price</button>
+                    <button type="button" disabled={busy === b.id} onClick={() => act(b.id, () => acceptBooking(b.id))} className="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-deep disabled:opacity-60">Accept price</button>
                   )}
                   {b.status === 'accepted' && !b.pay_at_property && b.quote_usd != null && (
                     <>
-                      <button type="button" disabled={busy === b.id} onClick={() => pay(b.id, 'stripe')} className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"><CreditCard className="h-4 w-4" /> Pay by card</button>
+                      <button type="button" disabled={busy === b.id} onClick={() => pay(b.id, 'stripe')} className="inline-flex items-center gap-1.5 rounded-xl bg-brand hover:bg-brand-deep px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"><CreditCard className="h-4 w-4" /> Pay by card</button>
                       <button type="button" disabled={busy === b.id} onClick={() => pay(b.id, 'khalti')} className="rounded-xl bg-[#5C2D91] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60">Pay with Khalti</button>
                     </>
                   )}
                   {['requested', 'quoted', 'accepted'].includes(b.status) && (
                     <button type="button" disabled={busy === b.id} onClick={() => { if (confirm('Cancel this booking?')) void act(b.id, () => cancelBooking(b.id)); }} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-50 disabled:opacity-60">Cancel</button>
                   )}
-                  {busy === b.id && <Loader2 className="h-5 w-5 animate-spin self-center text-[#1A5FA8]" />}
+                  {busy === b.id && <Loader2 className="h-5 w-5 animate-spin self-center text-brand" />}
                 </div>
               </li>
             );
@@ -215,8 +215,8 @@ function MyBookings() {
 /* ---------------------------------------------------------------- trip requests */
 
 const ENQ: Record<string, { label: string; cls: string }> = {
-  new: { label: 'Received', cls: 'bg-[#FFF1E6] text-[#C2410C]' },
-  replied: { label: 'We replied', cls: 'bg-sky text-[#1A5FA8]' },
+  new: { label: 'Received', cls: 'bg-[#FDF3E3] text-[#9A5B12] dark:bg-[#2A2112] dark:text-[#F0C27A]' },
+  replied: { label: 'We replied', cls: 'bg-sky text-brand' },
   booked: { label: 'Booked', cls: 'bg-sage text-forest-deep' },
   closed: { label: 'Closed', cls: 'bg-canvas text-muted' },
 };
@@ -232,9 +232,9 @@ function MyRequests() {
       {!items && !error && <div className="shimmer h-24 rounded-2xl" />}
       {items && items.length === 0 && (
         <div className={`${card} text-center`}>
-          <ClipboardList className="mx-auto h-9 w-9 text-[#1A5FA8]" />
+          <ClipboardList className="mx-auto h-9 w-9 text-brand" />
           <p className="mt-3 text-ink-soft">Plan-a-trip requests you send while logged in appear here, with their status.</p>
-          <Link to="/plan" className="mt-4 inline-block rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white">Plan a trip</Link>
+          <Link to="/plan" className="mt-4 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">Plan a trip</Link>
         </div>
       )}
       {items && items.length > 0 && (
@@ -285,7 +285,7 @@ function Profile({ user }: { user: User }) {
         <label className="block text-sm font-semibold text-ink">Country<input value={f.country} onChange={upd('country')} autoComplete="country-name" maxLength={60} className={input} /></label>
         {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
         <div className="flex items-center gap-3">
-          <button type="submit" disabled={state === 'busy'} className="rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white hover:bg-[#164f8d] disabled:opacity-70">Save changes</button>
+          <button type="submit" disabled={state === 'busy'} className="rounded-xl bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-deep disabled:opacity-70">Save changes</button>
           {state === 'saved' && <span role="status" className="inline-flex items-center gap-1 text-sm font-semibold text-forest"><CheckCircle2 className="h-4 w-4" /> Saved</span>}
         </div>
       </form>
@@ -329,7 +329,7 @@ function Security() {
             <span className="mt-1 block text-xs font-normal text-muted">At least 8 characters, with a letter and a number.</span></label>
           {pwError && <p role="alert" className="text-sm font-semibold text-red-700">{pwError}</p>}
           <div className="flex items-center gap-3">
-            <button type="submit" disabled={pwState === 'busy'} className="rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white hover:bg-[#164f8d] disabled:opacity-70">Change password</button>
+            <button type="submit" disabled={pwState === 'busy'} className="rounded-xl bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-deep disabled:opacity-70">Change password</button>
             {pwState === 'done' && <span role="status" className="inline-flex items-center gap-1 text-sm font-semibold text-forest"><CheckCircle2 className="h-4 w-4" /> Password changed</span>}
           </div>
         </form>

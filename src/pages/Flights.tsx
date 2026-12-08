@@ -6,6 +6,7 @@ import { WhyBookWithUs } from '../components/portalSections';
 import { FlightTrips, DomesticRoutesByCity, InternationalRoutes, ExploreFlights, AirlinesAndAirports, FlightArticle, FaqAccordion, FlightLinkLists } from '../components/flightSections';
 import { FLIGHT_FAQ } from '../data/flights';
 import { wrap } from '../lib/portal';
+import { useT } from '../i18n';
 
 const tips = [
   { Icon: CloudSun, h: 'Mountain weather', p: 'Flights to Lukla and Jomsom fly in the morning and can be delayed by cloud or wind, so it is wise to keep a spare day after a trek.' },
@@ -20,18 +21,19 @@ const tips = [
  * why book with us → tips → airlines & airports → article → FAQs → link lists.
  */
 export default function Flights() {
+  const tr = useT();
   const [params] = useSearchParams();
   const prefill: Record<string, string> = {};
   if (params.get('from')) prefill.From = params.get('from')!.slice(0, 60);
   if (params.get('to')) prefill.To = params.get('to')!.slice(0, 60);
   useEffect(() => { document.title = 'Flight Ticket Booking in Nepal · Mountain Planet Nepal'; }, []);
   return (
-    <div className="-mb-24 bg-white pb-24">
+    <div className="-mb-24 bg-surface pb-24">
       <h1 className="sr-only">Flight ticket booking in Nepal</h1>
-      <BookingWidget key={`${prefill.From ?? ''}-${prefill.To ?? ''}`} initial="flights" overlap={false} portal fixed bg="/img/hero/tengboche-valley.jpg" heading="Flight Ticket Booking" prefill={prefill} title="Flight search" />
+      <BookingWidget key={`${prefill.From ?? ''}-${prefill.To ?? ''}`} initial="flights" overlap={false} portal fixed bg="/img/hero/tengboche-valley.jpg" heading={tr('page.flights.title')} prefill={prefill} title="Flight search" />
 
       <nav aria-label="Breadcrumb" className={`${wrap} mt-3 flex items-center gap-1.5 text-[15px]`}>
-        <Link to="/" className="text-[#1A5FA8] hover:underline">Home</Link>
+        <Link to="/" className="text-brand hover:underline">Home</Link>
         <ChevronRight className="h-4 w-4 text-ink-soft" />
         <span aria-current="page" className="text-ink">Flights Booking</span>
       </nav>
@@ -46,7 +48,7 @@ export default function Flights() {
         <h2 id="tips-title" className="text-[22px] font-extrabold text-ink">Good to know before you fly</h2>
         <div className="mt-4 grid gap-4 rounded-2xl bg-[#EEF5FB] p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
           {tips.map(({ Icon, h, p }) => (
-            <div key={h} className="rounded-xl bg-white p-5 ring-1 ring-line">
+            <div key={h} className="rounded-xl bg-surface p-5 ring-1 ring-line">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sky text-sky-deep"><Icon className="h-5 w-5" /></span>
               <h3 className="mt-4 font-semibold text-ink">{h}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{p}</p>

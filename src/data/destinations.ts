@@ -27,7 +27,7 @@ export const destinations: Destination[] = [
   { name: 'Bhaktapur', area: 'Culture', img: '/img/bhaktapur.jpg', alt: '1,400 m', fact: 'A medieval Newar city of brick temples, pottery squares and Nyatapola Temple.', best: 'Oct–Apr', tagline: 'A living medieval Newar city', q: 'bhaktapur' },
   { name: 'Pokhara', area: 'Culture', img: '/img/pokhara.jpg', alt: '822 m', fact: 'Phewa Lake with the Annapurna range behind it. Base for paragliding and rafting.', best: 'Oct–Apr', tagline: 'Lakeside town beneath the Annapurnas', q: 'pokhara' },
   { name: 'Lumbini', area: 'Culture', img: '/img/lumbini.jpg', alt: '150 m', fact: 'The birthplace of the Buddha, a UNESCO site with monasteries built by many countries.', best: 'Oct–Mar', tagline: 'Birthplace of the Buddha', q: 'lumbini' },
-  { name: 'Janakpur', area: 'Culture', img: '/img/janakpur.jpg', art: 'mithila', alt: '~75 m', fact: 'A Terai city of temples and ponds, home of the Janaki Mandir honouring Sita and of the hand-painted Mithila art tradition.', tagline: 'Janaki Mandir and the colours of Mithila art', best: 'Oct–Mar', q: 'janakpur' },
+  { name: 'Janakpur', area: 'Culture', img: '/img/places/janaki-mandir.jpg', art: 'mithila', alt: '~75 m', fact: 'A Terai city of temples and ponds, home of the Janaki Mandir honouring Sita and of the hand-painted Mithila art tradition.', tagline: 'Janaki Mandir and the colours of Mithila art', best: 'Oct–Mar', q: 'janakpur' },
   { name: 'Chitwan', area: 'Wildlife', img: '/img/chitwan.jpg', alt: '150 m', fact: 'Jungle safaris for one-horned rhinos and Bengal tigers in a UNESCO-listed national park.', best: 'Oct–Mar', tagline: 'Rhinos and jungle safaris', q: 'chitwan' },
 ];
 

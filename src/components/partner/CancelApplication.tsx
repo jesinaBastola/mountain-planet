@@ -26,7 +26,7 @@ export default function CancelApplication({ partner, onDone, full = true }: { pa
       {error && <p role="alert" className="mt-2 text-sm font-semibold text-red-700">{error}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={go} disabled={busy} className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{busy && <Loader2 className="h-4 w-4 animate-spin" />}Yes, cancel it</button>
-        <button type="button" onClick={() => setAsking(false)} disabled={busy} className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line">No, keep it</button>
+        <button type="button" onClick={() => setAsking(false)} disabled={busy} className="rounded-lg bg-surface px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line">No, keep it</button>
       </div>
     </div>
   );

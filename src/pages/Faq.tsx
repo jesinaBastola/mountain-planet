@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { WhatsAppButton } from '../components/WhatsApp';
+import { useT } from '../i18n';
 
 const faqs: { q: string; a: React.ReactNode }[] = [
   { q: 'How do I book a trip?', a: <>Choose a tour or send us an enquiry with your dates and interests. Our team replies with a tailor-made itinerary and price, and confirms your booking directly with you. Searches and forms on this website are enquiries, not instant bookings.</> },
@@ -15,12 +16,13 @@ const faqs: { q: string; a: React.ReactNode }[] = [
 ];
 
 export default function Faq() {
+  const tr = useT();
   useEffect(() => { document.title = 'FAQs · Mountain Planet Nepal'; }, []);
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Help" title="Frequently asked" accent="questions." tone="bg-lavender" text="Quick answers about planning, booking and travelling with Mountain Planet Nepal." />
+      <PageHeader eyebrow={tr('nav.faq')} title={tr('page.faq.title')} tone="bg-lavender" text={tr('page.faq.sub')} />
       <section className="mx-auto mt-14 max-w-3xl px-5 sm:px-6">
-        <div className="divide-y divide-line overflow-hidden rounded-[28px] bg-white ring-1 ring-line">
+        <div className="divide-y divide-line overflow-hidden rounded-[28px] bg-surface ring-1 ring-line">
           {faqs.map((f) => (
             <details key={f.q} className="group p-6 open:bg-canvas">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">

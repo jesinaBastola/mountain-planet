@@ -1,82 +1,202 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Fonts: Fraunces (display headings), Plus Jakarta Sans (text). Devanagari and Arabic faces load only
+   when those characters appear on the page (Google Fonts serves them by unicode-range). Chinese, Japanese
+   and Korean use the reader's system fonts, which every modern device has. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* dark: variant follows the .dark class on <html> (set before paint by the script in index.html) */
+@custom-variant dark (&:where(.dark, .dark *));
+/* desktop windows with little height (laptops with display scaling, zoomed pages): used to fit the home hero on screen */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 880px));
+
 @theme {
-  /* Travel-portal style: headings use the same clean sans as the body (Fraunces retired). */
-  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  /* no script or decorative fonts: everything uses the same clean sans */
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Malgun Gothic', sans-serif;
   --font-script: var(--font-sans);
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* ──────────────────────────────────────────────────────────────
-     Mountain Planet Nepal · brand palette
-     Pure white  #FFFFFF   Soft blue  #EFF7FC   Mint      #EAF5EF
-     Fresh green #39845B   Sky blue   #DCEFFA   Lavender  #F2EEFA
-     Charcoal    #263746
-     "-deep" shades are darker versions used for small text and
-     buttons so they pass WCAG AA contrast on light backgrounds.
+     Mountain Planet Nepal · design tokens (light theme)
+     Brand     Himalayan navy  #174A6E  (from the logo's mountains)
+     Accent    Glacier blue    #2172A8
+     Secondary Forest green    #2E7A55
+     Highlight Sunrise gold    #C98A2B  (stars and tiny details only)
+     Neutrals  white, cool greys and a deep slate for text.
+     The dark theme redefines the same variables under .dark below.
      Older token names (cream, sage, peach, gold, night…) are kept and
      mapped onto this palette so every existing page follows.
      ────────────────────────────────────────────────────────────── */
-  --color-paper: #FFFFFF;
-  --color-canvas: #EFF7FC;      /* soft blue */
-  --color-cream: #EFF7FC;       /* legacy → soft blue */
-  --color-sage: #EAF5EF;        /* mint */
-  --color-mint: #EAF5EF;
-  --color-soft-green: #C4E2D1;
-  --color-sky: #DCEFFA;         /* sky blue */
-  --color-sky-deep: #24618C;
-  --color-peach: #E3F1E9;       /* legacy → deeper mint */
-  --color-peach-deep: #2C6B48;
-  --color-lavender: #F2EEFA;
-  --color-lavender-mid: #E2DAF3;
-  --color-lavender-deep: #5A4A8C;
+  --color-paper: #FFFFFF;        /* page background */
+  --color-surface: #FFFFFF;      /* cards, menus, inputs */
+  --color-canvas: #F4F7F9;       /* soft neutral sections */
+  --color-cream: #F4F7F9;
+  --color-sage: #EDF5F0;         /* soft green tint */
+  --color-mint: #EDF5F0;
+  --color-soft-green: #CBE3D5;
+  --color-sky: #E8F1F8;          /* soft blue tint */
+  --color-sky-deep: #1D5E8C;
+  --color-peach: #EDF5F0;
+  --color-peach-deep: #236143;
+  --color-lavender: #F1F2F8;
+  --color-lavender-mid: #E1E4F0;
+  --color-lavender-deep: #47507A;
   --color-whatsapp: #25D366;
-  --color-ink: #263746;         /* charcoal */
-  --color-ink-soft: #3E5263;
-  --color-muted: #5F7181;
-  --color-line: #DFE9F0;
-  --color-chip: #EEF5F9;
-  --color-accent: #3B86B8;
-  --color-accent-deep: #24618C;
-  --color-gold: #3B86B8;
-  --color-gold-light: #CFE6F5;
-  --color-gold-deep: #24618C;
-  --color-star: #F2B33D;
-  --color-forest: #39845B;      /* fresh green */
-  --color-forest-deep: #2C6B48;
-  --color-ember: #2C6B48;
-  --color-ember-deep: #22553A;
-  --color-glacier: #3B86B8;
-  --color-night: #263746;
+  --color-ink: #0F2230;          /* deep slate text */
+  --color-ink-soft: #33485A;
+  --color-muted: #5B6D7C;
+  --color-line: #E2E8ED;
+  --color-chip: #EEF3F6;
 
-  --shadow-card: 0 1px 2px rgba(38, 55, 70, .05), 0 14px 34px -20px rgba(38, 55, 70, .22);
-  --shadow-lift: 0 2px 6px rgba(38, 55, 70, .06), 0 32px 64px -30px rgba(38, 55, 70, .34);
-  --shadow-float: 0 24px 70px -28px rgba(38, 55, 70, .38), 0 2px 8px rgba(38, 55, 70, .05);
+  --color-brand: #174A6E;
+  --color-brand-bright: #2172A8;
+  --color-brand-deep: #0F3651;
+  --color-accent: #2172A8;
+  --color-accent-deep: #174A6E;
+  --color-forest: #2E7A55;
+  --color-forest-deep: #236143;
+  --color-ember: #236143;
+  --color-ember-deep: #1B4D35;
+  --color-glacier: #2172A8;
+  --color-sun: #C98A2B;
+  --color-star: #E3A23A;
+  --color-gold: #2172A8;
+  --color-gold-light: #D3E5F2;
+  --color-gold-deep: #174A6E;
+  /* always-dark surfaces (photo overlays, the footer band): the same in both themes */
+  --color-night: #0B1A26;
+  --color-night-soft: #132636;
+
+  --shadow-card: 0 1px 2px rgba(15, 34, 48, .04), 0 12px 32px -18px rgba(15, 34, 48, .18);
+  --shadow-lift: 0 2px 6px rgba(15, 34, 48, .05), 0 30px 60px -28px rgba(15, 34, 48, .30);
+  --shadow-float: 0 24px 64px -28px rgba(15, 34, 48, .34), 0 2px 8px rgba(15, 34, 48, .05);
 
   --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+  --animate-fade-up: fade-up .8s var(--ease-out-soft) both;
 }
 
-html { scroll-behavior: smooth; color-scheme: light; -webkit-text-size-adjust: 100%; }
+/* ──────────────────────────────────────────── dark theme */
+.dark {
+  --color-paper: #0A1219;
+  --color-surface: #111C25;
+  --color-canvas: #0E1820;
+  --color-cream: #0E1820;
+  --color-sage: #10211A;
+  --color-mint: #10211A;
+  --color-soft-green: #1D3A2B;
+  --color-sky: #0F1F2C;
+  --color-sky-deep: #8CC2EA;
+  --color-peach: #10211A;
+  --color-peach-deep: #7FCFA2;
+  --color-lavender: #151A2A;
+  --color-lavender-mid: #222A40;
+  --color-lavender-deep: #B3BCE6;
+  --color-ink: #E7EEF3;
+  --color-ink-soft: #C2CFD9;
+  --color-muted: #8FA2B1;
+  --color-line: #1F2F3C;
+  --color-chip: #172530;
+
+  --color-brand: #2A6E9E;
+  --color-brand-bright: #3D8BC4;
+  --color-brand-deep: #1E5A84;
+  --color-accent: #4A9AD4;
+  --color-accent-deep: #2A6E9E;
+  --color-forest: #3E9A6B;
+  --color-forest-deep: #2F7F57;
+  --color-ember: #2F7F57;
+  --color-ember-deep: #276C4A;
+  --color-glacier: #4A9AD4;
+  --color-gold: #4A9AD4;
+  --color-gold-light: #1C3346;
+  --color-gold-deep: #8CC2EA;
+  --color-night: #060D13;
+  --color-night-soft: #0F1D29;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -18px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, .3), 0 30px 60px -28px rgba(0, 0, 0, .7);
+  --shadow-float: 0 24px 64px -28px rgba(0, 0, 0, .75), 0 2px 8px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
+/* In the dark theme the brand colours used as TEXT need a lighter shade to stay readable,
+   while the same tokens used as button backgrounds keep enough depth for white text. */
+.dark :is(.text-accent-deep, .text-brand, .text-brand-deep, .text-gold-deep, .text-sky-deep),
+.dark :is(.hover\:text-accent-deep, .hover\:text-brand, .hover\:text-accent):hover,
+.dark .group:hover :is(.group-hover\:text-accent-deep, .group-hover\:text-brand) { color: #8CC2EA; }
+.dark :is(.text-accent, .text-brand-bright, .text-glacier, .text-gold) { color: #6FB1E2; }
+.dark :is(.text-forest-deep, .text-ember, .text-ember-deep, .text-peach-deep),
+.dark :is(.hover\:text-forest-deep):hover,
+.dark .group:hover :is(.group-hover\:text-forest-deep) { color: #7FCFA2; }
+.dark .text-forest { color: #66C08F; }
+/* photos keep their colours, slightly calmer at night */
+.dark img:not([data-keep]) { filter: brightness(.94); }
+/* Light chips that sit on photos (category tags, arrows) stay white in dark mode, so keep their text dark. */
+.dark :where([class*=" bg-white/"], [class^="bg-white/"]):where(.text-ink) { color: #0F2230; }
+/* Pale hover washes from the light theme become a subtle surface tint in dark mode. */
+.dark :where([class*="hover:bg-white/60"], [class*="hover:bg-white/70"], [class*="hover:bg-white/80"]):hover { background-color: var(--color-canvas); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font-sans);
   background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color .35s var(--ease-out-soft), color .35s var(--ease-out-soft);
 }
 img { max-width: 100%; }
+::selection { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+
+/* Scripts with their own faces: headings follow the language too (the serif is Latin-only). */
+:lang(ne), :lang(hi) { --font-display: 'Noto Sans Devanagari', var(--font-sans); }
+:lang(ar) { --font-display: 'Noto Sans Arabic', var(--font-sans); }
+:lang(zh), :lang(ja), :lang(ko) { --font-display: var(--font-sans); }
+:lang(ru) { --font-display: 'Fraunces', Georgia, serif; }
+:is(:lang(ne), :lang(hi), :lang(ar), :lang(zh), :lang(ja), :lang(ko)) .font-display { letter-spacing: 0; }
+:lang(ar) body { line-height: 1.7; }
+/* Japanese and Chinese have no spaces: break headings at phrase boundaries, not mid-word. */
+:is(:lang(ja), :lang(zh)) :is(h1, h2, h3) { word-break: auto-phrase; text-wrap: balance; }
+/* Korean uses spaces between words: keep words whole. */
+:lang(ko) :is(h1, h2, h3, p) { word-break: keep-all; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
 .gold-text {
-  background: linear-gradient(100deg, #39845B 0%, #3B86B8 100%);
+  background: linear-gradient(100deg, var(--color-forest) 0%, var(--color-accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Typography ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.font-display { font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto; }
+h1 em, h2 em, h3 em, .font-display em { font-style: normal; font-weight: inherit; }
+/* Plain, upright text everywhere: no italic or slanted styles. */
+em, i, cite, .italic { font-style: normal; }
+
+/* Section eyebrow: small label with a short rule before it */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .75rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--color-forest-deep);
+}
+.eyebrow::before { content: ''; width: 1.75rem; height: 1.5px; border-radius: 2px; background: currentColor; opacity: .6; }
+:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(ne), :lang(hi)) .eyebrow { letter-spacing: .04em; }
+.eyebrow-light { color: #F3D9A8; }
+.eyebrow-green { color: var(--color-forest-deep); }
+.eyebrow-blue { color: var(--color-sky-deep); }
+.eyebrow-lavender { color: var(--color-lavender-deep); }
+.dark .eyebrow, .dark .eyebrow-green { color: #7FCFA2; }
+
+.mark-underline {
+  background-image: linear-gradient(transparent 68%, color-mix(in srgb, var(--color-forest) 20%, transparent) 68%, color-mix(in srgb, var(--color-forest) 20%, transparent) 92%, transparent 92%);
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 @keyframes drift-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes drift-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
@@ -100,44 +220,12 @@ img { max-width: 100%; }
 /* Tibetan prayer-flag strip: blue, white, red, green, yellow */
 .flags { background: linear-gradient(90deg,#2b6cb0 0 20%,#f5f5f0 20% 40%,#c0392b 40% 60%,#2f855a 60% 80%,#e3a13a 80% 100%); }
 
-.mist { position: absolute; inset: auto -20% 0 -20%; height: 45%; pointer-events: none; background: radial-gradient(60% 100% at 30% 100%, rgba(255,255,255,.28), transparent 70%); filter: blur(30px); animation: mist 18s ease-in-out infinite alternate; }
+.mist { position: absolute; inset: auto -20% 0 -20%; height: 45%; pointer-events: none; background: radial-gradient(60% 100% at 30% 100%, rgba(255,255,255,.22), transparent 70%); filter: blur(30px); animation: mist 18s ease-in-out infinite alternate; }
 @keyframes mist { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
 
-/* Powered by Boticx Labs badge: slow-moving purple/gold gradient border */
-.boticx-badge {
-  background: linear-gradient(90deg, #a020f0, #e3a13a, #6a2bd8, #c86bff, #a020f0);
-  background-size: 300% 100%;
-  animation: boticx-flow 6s linear infinite;
-}
-@keyframes boticx-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
-
-/* ---------- Typography ---------- */
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-.font-display { letter-spacing: -0.02em; }
-/* Portal headings are bold, and accent words are coloured rather than italic.
-   (Unlayered on purpose so these win over Tailwind's font-weight / italic utilities.) */
-.font-display { font-weight: 700; }
-h1 em, h2 em, h3 em, .font-display em { font-style: normal; font-weight: inherit; }
-/* Plain, upright text everywhere: no italic or slanted styles. */
-em, i, cite, .italic { font-style: normal; }
-
-/* Section eyebrow: small label with a short rule before it */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: .75rem;
-  font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--color-forest-deep);
-}
-.eyebrow::before { content: ''; width: 1.75rem; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; }
-.eyebrow-light { color: var(--color-gold); }
-.eyebrow-green { color: var(--color-forest-deep); }
-.eyebrow-blue { color: var(--color-sky-deep); }
-.eyebrow-lavender { color: var(--color-lavender-deep); }
-
-/* Signature underline: a soft brush-stroke under an accent word */
-.mark-underline {
-  background-image: linear-gradient(transparent 68%, rgba(57,132,91,.18) 68%, rgba(57,132,91,.18) 92%, transparent 92%);
-}
+/* Hero photograph: a very slow drift so the mountains feel alive */
+@keyframes hero-drift { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
+.hero-drift { animation: hero-drift 26s ease-in-out infinite alternate; will-change: transform; }
 
 /* Soft curved transition between sections */
 .section-curve { border-radius: 40px 40px 0 0; }
@@ -149,7 +237,7 @@ em, i, cite, .italic { font-style: normal; }
 
 /* Topographic contour lines — a quiet brand texture for light sections */
 .topo {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%2339845B' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M0 220 C120 160 200 250 320 190 S520 120 600 170'/%3E%3Cpath d='M0 250 C130 190 210 280 330 220 S530 150 600 200'/%3E%3Cpath d='M0 190 C110 130 190 220 310 160 S510 90 600 140'/%3E%3Cpath d='M0 160 C100 100 180 190 300 130 S500 60 600 110'/%3E%3Cpath d='M0 280 C140 220 220 300 340 250 S540 180 600 230'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%232E7A55' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M0 220 C120 160 200 250 320 190 S520 120 600 170'/%3E%3Cpath d='M0 250 C130 190 210 280 330 220 S530 150 600 200'/%3E%3Cpath d='M0 190 C110 130 190 220 310 160 S510 90 600 140'/%3E%3Cpath d='M0 160 C100 100 180 190 300 130 S500 60 600 110'/%3E%3Cpath d='M0 280 C140 220 220 300 340 250 S540 180 600 230'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 600px 300px;
 }
 
@@ -189,22 +277,37 @@ em, i, cite, .italic { font-style: normal; }
 /* Loading shimmer */
 @keyframes shimmer { 100% { transform: translateX(100%); } }
 .shimmer { position: relative; overflow: hidden; background: var(--color-chip); }
-.shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); animation: shimmer 1.3s infinite; }
+.shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-surface) 70%, transparent), transparent); animation: shimmer 1.3s infinite; }
 
 /* WhatsApp float: gentle attention ring */
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.45); } 70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
 .wa-ring { animation: ring 2.6s ease-out 3; }
 
+/* Photo cards: image eases in on hover */
+.img-zoom { transition: transform 1s var(--ease-out-soft); }
+.group:hover .img-zoom, .group:focus-visible .img-zoom { transform: scale(1.05); }
+
+/* Animated underline for text links */
+.link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s var(--ease-out-soft); }
+.link-underline:hover, .group:hover .link-underline { background-size: 100% 1.5px; }
+[dir='rtl'] .link-underline { background-position: 100% 100%; }
+
 /* Native date input: make the picker icon match the brand */
 input[type='date']::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
 input[type='date']::-webkit-calendar-picker-indicator:hover { opacity: 1; }
-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235F7181' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.25rem !important; }
+.dark input[type='date']::-webkit-calendar-picker-indicator { filter: invert(1); }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235B6D7C' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.25rem !important; }
+[dir='rtl'] select { background-position: left .9rem center; padding-right: .9rem !important; padding-left: 2.25rem !important; }
+.dark select option { background: var(--color-surface); color: var(--color-ink); }
+.dark :is(input, textarea, select)::placeholder { color: #6F8291; }
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
-#contact, #experiences, #destinations, #tours, #culture, #packages, #stays, #homestays, #cars, #flights, #enquiry, #who-we-are, #why-us, #stories { scroll-margin-top: 96px; }
+#contact, #experiences, #destinations, #tours, #culture, #packages, #stays, #homestays, #cars, #flights, #enquiry, #who-we-are, #why-us, #stories, #services, #janakpur, #reviews, #inspiration, #newsletter { scroll-margin-top: 88px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .boticx-badge, .mist, .marquee, .drift-up, .drift-down, .kenburns, .wa-ring, .shimmer::after { animation: none; }
+  .mist, .marquee, .drift-up, .drift-down, .kenburns, .hero-drift, .wa-ring, .shimmer::after { animation: none; }
   .progress-run { animation: none; transform: scaleX(1); }
+  .img-zoom { transition: none; }
   html { scroll-behavior: auto; }
+  body { transition: none; }
 }

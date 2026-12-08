@@ -10,7 +10,7 @@ export default function Photo({ slug, alt, className = '', fallback }: { slug: s
   const c = PHOTO_CREDITS[slug];
   if (!c && !fallback) {
     return (
-      <div className={`grid place-items-center bg-gradient-to-br from-[#E6F2FD] to-[#CFE6FA] text-[#1A5FA8] ${className}`} role="img" aria-label={alt}>
+      <div className={`grid place-items-center bg-gradient-to-br from-sky to-sky text-brand ${className}`} role="img" aria-label={alt}>
         <Landmark className="h-10 w-10 opacity-60" />
       </div>
     );

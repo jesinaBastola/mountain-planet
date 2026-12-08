@@ -17,7 +17,7 @@ import { wrap, CITY_IMG } from '../lib/portal';
 import { WhatsAppIcon } from './BookingWidget';
 import Photo from './Photo';
 
-const BLUE = 'text-[#1A5FA8]';
+const BLUE = 'text-brand';
 
 /** Big centred section title, portal style. */
 function Center({ id, children, sub }: { id: string; children: React.ReactNode; sub?: string }) {
@@ -43,7 +43,7 @@ export function TopFlightRoutes({ limit = 9 }: { limit?: number }) {
       <div role="tablist" aria-label="Route type" className="mt-4 flex justify-center gap-2">
         {(['domestic', 'international'] as const).map((k) => (
           <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => { setKind(k); setAll(false); }}
-            className={`rounded-full px-4 py-1.5 text-[15px] font-semibold capitalize transition ${kind === k ? 'bg-[#2A86D6] text-white' : 'text-ink hover:text-[#1A5FA8]'}`}>
+            className={`rounded-full px-4 py-1.5 text-[15px] font-semibold capitalize transition ${kind === k ? 'bg-brand-bright text-white' : 'text-ink hover:text-brand'}`}>
             {k}
           </button>
         ))}
@@ -56,9 +56,9 @@ export function TopFlightRoutes({ limit = 9 }: { limit?: number }) {
               <Link to={`/flights?from=${encodeURIComponent(r.from)}&to=${encodeURIComponent(r.to)}`} title={r.note} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group flex items-center gap-4">
                 {img
                   ? <img src={img} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
-                  : <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-sky text-[#1A5FA8]"><Plane className="h-6 w-6" /></span>}
+                  : <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-sky text-brand"><Plane className="h-6 w-6" /></span>}
                 <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-x-2 text-[18px] font-medium text-ink group-hover:text-[#1A5FA8]">
+                  <span className="flex flex-wrap items-center gap-x-2 text-[18px] font-medium text-ink group-hover:text-brand">
                     {r.from} <Plane className="h-3.5 w-3.5 text-ink-soft" aria-label="to" /> {r.to}
                   </span>
                   <span className={`block text-[16px] font-bold ${BLUE}`}>{r.fromCode}-{r.toCode}</span>
@@ -70,7 +70,7 @@ export function TopFlightRoutes({ limit = 9 }: { limit?: number }) {
       </ul>
       {list.length > limit && (
         <div className="mt-6 text-center">
-          <button type="button" onClick={() => setAll((v) => !v)} className="rounded-full bg-[#2A86D6] px-5 py-2 text-sm font-bold text-white hover:bg-[#1A5FA8]">
+          <button type="button" onClick={() => setAll((v) => !v)} className="rounded-full bg-brand-bright px-5 py-2 text-sm font-bold text-white hover:bg-brand">
             {all ? 'Show fewer routes' : `View all ${list.length} ${kind} routes`}
           </button>
         </div>
@@ -117,7 +117,7 @@ export function TrendingDestinations() {
 export function FavouritePlacesToStay() {
   const places = HOTEL_CITIES.filter((c) => ['Kathmandu', 'Pokhara', 'Chitwan', 'Nagarkot', 'Bhaktapur'].includes(c.name));
   return (
-    <section aria-labelledby="fav-title" className="mt-12 bg-[#FDF7F0] py-8 md:mt-16">
+    <section aria-labelledby="fav-title" className="mt-12 bg-canvas py-8 md:mt-16">
       <div className={`${wrap} grid items-center gap-6 lg:grid-cols-[280px_1fr]`}>
         <div className="flex items-end justify-between gap-4 lg:block">
           <h2 id="fav-title" className="text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[38px]">Favourite Places<br className="hidden lg:block" /> To Stay</h2>
@@ -128,9 +128,9 @@ export function FavouritePlacesToStay() {
             <li key={c.name} className="w-[40%] shrink-0 sm:w-auto">
               <Link to={`/stays?city=${c.name}#hotels`} className="group relative block aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-line">
                 <img src={c.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute inset-x-0 bottom-0 rounded-t-xl bg-white px-2 py-2.5 text-center">
+                <span className="absolute inset-x-0 bottom-0 rounded-t-xl bg-surface px-2 py-2.5 text-center">
                   <b className="block text-[15px] font-extrabold uppercase text-ink">{c.name}</b>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E2630F]">EXPLORE <ArrowRight className="h-3 w-3" /></span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sun">EXPLORE <ArrowRight className="h-3 w-3" /></span>
                 </span>
               </Link>
             </li>
@@ -145,7 +145,7 @@ export function FavouritePlacesToStay() {
 
 export function HotelsForEveryMood() {
   return (
-    <section aria-labelledby="mood-title" className="mt-12 bg-gradient-to-b from-[#EEF5FB] to-white py-8 md:mt-16 md:py-10">
+    <section aria-labelledby="mood-title" className="mt-12 bg-gradient-to-b from-[#EEF5FB] to-paper py-8 md:mt-16 md:py-10">
       <div className={wrap}>
         <Center id="mood-title" sub="Curated escapes for every kind of traveller">Book Hotels For Every Mood</Center>
         <div className="mt-6">
@@ -206,7 +206,7 @@ export function HotelsByStar() {
       <div role="tablist" aria-label="Star rating" className="mt-5 flex flex-wrap justify-center gap-2">
         {([0, ...STAR_LEVELS] as (Stars | 0)[]).map((s) => (
           <button key={s} type="button" role="tab" aria-selected={stars === s} onClick={() => set('stars', String(s))}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition ${stars === s ? 'bg-[#2A86D6] text-white' : 'bg-white text-ink ring-1 ring-line hover:text-[#1A5FA8]'}`}>
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition ${stars === s ? 'bg-brand-bright text-white' : 'bg-surface text-ink ring-1 ring-line hover:text-brand'}`}>
             {s ? <>{s} Star</> : 'All hotels'} <span className={`text-xs ${stars === s ? 'text-white/80' : 'text-muted'}`}>({count(s)})</span>
           </button>
         ))}
@@ -214,7 +214,7 @@ export function HotelsByStar() {
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label="City">
         {['All', ...HOTEL_CITIES.map((c) => c.name)].map((c) => (
           <button key={c} type="button" aria-pressed={city === c} onClick={() => set('city', c)}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${city === c ? 'bg-sky text-[#1A5FA8] ring-1 ring-[#2A86D6]/40' : 'text-ink-soft hover:bg-canvas'}`}>
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${city === c ? 'bg-sky text-brand ring-1 ring-brand-bright/40' : 'text-ink-soft hover:bg-canvas'}`}>
             <MapPin className="h-3.5 w-3.5" /> {c === 'All' ? 'All cities' : c}
           </button>
         ))}
@@ -225,7 +225,7 @@ export function HotelsByStar() {
           {visible.map((h) => {
             const msg = `Hello Mountain Planet Nepal, I would like prices and availability for ${h.name} (${h.stars} star, ${h.area}, ${h.city}).`;
             return (
-              <li key={h.name} className="group relative overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line">
+              <li key={h.name} className="group relative overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line">
                 <span className="relative block aspect-[4/3] overflow-hidden">
                   {h.photo ? <Photo slug={h.photo} alt={h.name} className="h-full w-full" /> : <img src={h.img ?? cityImg(h.city)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-white/95 px-2 py-1"><StarRow n={h.stars} /></span>
@@ -235,7 +235,7 @@ export function HotelsByStar() {
                   <b className="block text-[16px] leading-snug text-ink">{h.name}</b>
                   <span className="mt-1 flex items-center gap-1 text-[13px] text-muted"><MapPin className="h-3.5 w-3.5" /> {h.area}, {h.city}</span>
                   <span className="mt-2 line-clamp-2 block text-[13px] leading-snug text-ink-soft">{h.note}</span>
-                  <a href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-bold text-[#E2630F] hover:underline">
+                  <a href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-bold text-sun hover:underline">
                     Get best price <ArrowRight className="h-4 w-4" />
                   </a>
                 </span>
@@ -244,7 +244,7 @@ export function HotelsByStar() {
           })}
         </ul>
       ) : (
-        <div className="mx-auto mt-6 max-w-xl rounded-xl bg-white p-6 text-center shadow-card ring-1 ring-line">
+        <div className="mx-auto mt-6 max-w-xl rounded-xl bg-surface p-6 text-center shadow-card ring-1 ring-line">
           <Building2 className="mx-auto h-8 w-8 text-muted" />
           <p className="mt-2 font-semibold text-ink">We haven’t listed {stars ? `${stars} star ` : ''}hotels in {city} on the website yet.</p>
           <p className="mt-1 text-sm text-muted">We still book them. Tell us your dates and we’ll send options.</p>
@@ -253,7 +253,7 @@ export function HotelsByStar() {
       )}
       {list.length > PAGE && (
         <div className="mt-6 text-center">
-          <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-full bg-[#2A86D6] px-5 py-2 text-sm font-bold text-white hover:bg-[#1A5FA8]">
+          <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-full bg-brand-bright px-5 py-2 text-sm font-bold text-white hover:bg-brand">
             {showAll ? 'Show fewer hotels' : `View all ${list.length} hotels`}
           </button>
         </div>
@@ -271,14 +271,14 @@ export function PopularHotelDestinations() {
       <Center id="phd-title">Book Hotels At Popular Destinations</Center>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {HOTEL_CITIES.map((c) => (
-          <li key={c.name} className="flex gap-3 rounded-lg border border-[#2A86D6]/60 bg-[#F7FBFF] p-1.5">
+          <li key={c.name} className="flex gap-3 rounded-lg border border-brand-bright/60 bg-[#F7FBFF] p-1.5">
             <img src={c.img} alt="" loading="lazy" className="h-[70px] w-[72px] shrink-0 rounded-md object-cover" />
             <div className="min-w-0 py-0.5">
-              <Link to={`/stays?city=${c.name}#hotels`} className="text-[17px] font-extrabold text-ink hover:text-[#1A5FA8]">{c.name}</Link>
+              <Link to={`/stays?city=${c.name}#hotels`} className="text-[17px] font-extrabold text-ink hover:text-brand">{c.name}</Link>
               <p className="mt-0.5 text-[13px] leading-snug text-ink-soft">
-                <Link to={`/stays?city=${c.name}#hotels`} className="hover:text-[#1A5FA8] hover:underline">Hotels</Link>
+                <Link to={`/stays?city=${c.name}#hotels`} className="hover:text-brand hover:underline">Hotels</Link>
                 {STAR_LEVELS.slice().reverse().map((s) => (
-                  <span key={s}>, <Link to={`/stays?city=${c.name}&stars=${s}#hotels`} className="hover:text-[#1A5FA8] hover:underline">{s} Star Hotels</Link></span>
+                  <span key={s}>, <Link to={`/stays?city=${c.name}&stars=${s}#hotels`} className="hover:text-brand hover:underline">{s} Star Hotels</Link></span>
                 ))}
               </p>
             </div>
@@ -311,7 +311,7 @@ export function WhyBookWithUs() {
       <ul className="mt-6 grid grid-cols-2 gap-y-8 md:grid-cols-5 md:divide-x md:divide-line">
         {WHY.map(({ Icon, h, p }) => (
           <li key={h} className="flex flex-col items-center px-4 text-center last:col-span-2 md:last:col-span-1">
-            <Icon className="h-11 w-11 text-[#2A86D6]" strokeWidth={1.5} />
+            <Icon className="h-11 w-11 text-brand-bright" strokeWidth={1.5} />
             <b className="mt-3 text-[18px] font-semibold text-ink">{h}</b>
             <span className="mt-2 text-[14px] leading-relaxed text-ink-soft">{p}</span>
           </li>
@@ -330,10 +330,10 @@ export function TravelGuides() {
       <ul className="mt-6 grid gap-5 sm:grid-cols-3">
         {guides.slice(0, 6).map((g) => (
           <li key={g.slug}>
-            <Link to={`/guide/${g.slug}`} className="group block overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line">
+            <Link to={`/guide/${g.slug}`} className="group block overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line">
               <span className="relative block aspect-[16/9] overflow-hidden">
                 <img src={g.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-[12px] font-semibold text-white">{g.kicker}</span>
+                <span className="absolute left-3 top-3 rounded-full bg-night/80 px-3 py-1 text-[12px] font-semibold text-white">{g.kicker}</span>
               </span>
               <span className="block p-4">
                 <b className="block text-[16px] leading-snug text-ink">{g.title}</b>
@@ -343,7 +343,7 @@ export function TravelGuides() {
           </li>
         ))}
       </ul>
-      <div className="mt-5 text-center"><Link to="/explore?cat=Guides" className="inline-block rounded-full bg-[#2A86D6] px-5 py-2 text-sm font-bold text-white hover:bg-[#1A5FA8]">View All</Link></div>
+      <div className="mt-5 text-center"><Link to="/explore?cat=Guides" className="inline-block rounded-full bg-brand-bright px-5 py-2 text-sm font-bold text-white hover:bg-brand">View All</Link></div>
     </section>
   );
 }
@@ -358,10 +358,10 @@ export function HeritageRail() {
       <div className="mt-6">
         <Rail label="heritage sites">
           {featured.map((p) => (
-            <Link key={p.slug} to={`/heritage?type=${encodeURIComponent(p.kind)}`} className="group w-[62%] shrink-0 overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line sm:w-[calc(33.333%-11px)] lg:w-[calc(20%-13px)]">
+            <Link key={p.slug} to={`/heritage?type=${encodeURIComponent(p.kind)}`} className="group w-[62%] shrink-0 overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line sm:w-[calc(33.333%-11px)] lg:w-[calc(20%-13px)]">
               <span className="relative block">
                 <Photo slug={p.slug} alt={`${p.name}, ${p.where}`} fallback={p.fallback} className="aspect-[4/5]" />
-                {p.kind === 'UNESCO Heritage' && <span className="absolute left-2 top-2 rounded bg-[#1A5FA8] px-1.5 py-0.5 text-[10.5px] font-bold text-white">UNESCO</span>}
+                {p.kind === 'UNESCO Heritage' && <span className="absolute left-2 top-2 rounded bg-brand px-1.5 py-0.5 text-[10.5px] font-bold text-white">UNESCO</span>}
               </span>
               <span className="block p-3">
                 <b className="block truncate text-[15px] text-ink">{p.name}</b>
@@ -371,7 +371,7 @@ export function HeritageRail() {
           ))}
         </Rail>
       </div>
-      <div className="mt-5 text-center"><Link to="/heritage" className="inline-block rounded-full bg-[#2A86D6] px-5 py-2 text-sm font-bold text-white hover:bg-[#1A5FA8]">View all {PLACES.length} places</Link></div>
+      <div className="mt-5 text-center"><Link to="/heritage" className="inline-block rounded-full bg-brand-bright px-5 py-2 text-sm font-bold text-white hover:bg-brand">View all {PLACES.length} places</Link></div>
     </section>
   );
 }
@@ -380,17 +380,17 @@ export function HeritageRail() {
 
 export function FestivalsRail() {
   return (
-    <section aria-labelledby="fes-title" className="mt-12 bg-[#FDF7F0] py-8 md:mt-16 md:py-10">
+    <section aria-labelledby="fes-title" className="mt-12 bg-canvas py-8 md:mt-16 md:py-10">
       <div className={wrap}>
         <Center id="fes-title" sub="Plan your trip around Nepal’s great celebrations">Festivals of Nepal</Center>
         <div className="mt-6">
           <Rail label="festivals">
             {FESTIVALS.map((f) => (
-              <Link key={f.slug} to={`/festivals#${f.slug}`} className="group w-[70%] shrink-0 overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
+              <Link key={f.slug} to={`/festivals#${f.slug}`} className="group w-[70%] shrink-0 overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
                 <Photo slug={f.slug} alt={`${f.name} festival`} className="aspect-[16/10]" />
                 <span className="block p-3.5">
                   <b className="block text-[16px] text-ink">{f.name}</b>
-                  <span className="mt-0.5 block text-[12.5px] font-semibold text-[#E2630F]">{f.when}</span>
+                  <span className="mt-0.5 block text-[12.5px] font-semibold text-sun">{f.when}</span>
                   <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-ink-soft">{f.text}</span>
                 </span>
               </Link>
@@ -410,13 +410,13 @@ export function HomestayVillages() {
       <Center id="vil-title" sub="Community homestay villages where we place guests with local families">Homestay Villages of Nepal</Center>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {HOMESTAY_VILLAGES.map((v) => (
-          <li key={v.slug} className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line">
+          <li key={v.slug} className="group flex flex-col overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line">
             <Photo slug={v.slug} alt={`${v.name}, ${v.where}`} className="aspect-[4/3]" />
             <div className="flex flex-1 flex-col p-4">
               <b className="text-[16px] text-ink">{v.name}</b>
               <span className="text-[12.5px] font-semibold text-forest">{v.people} · {v.where}</span>
               <span className="mt-1.5 text-[13.5px] leading-snug text-ink-soft">{v.text}</span>
-              <a href={waLink(`Hello Mountain Planet Nepal, I would like a homestay in ${v.name} (${v.where}).`)} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1 pt-3 text-[14px] font-bold text-[#E2630F] hover:underline">
+              <a href={waLink(`Hello Mountain Planet Nepal, I would like a homestay in ${v.name} (${v.where}).`)} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1 pt-3 text-[14px] font-bold text-sun hover:underline">
                 Ask for a homestay <ArrowRight className="h-4 w-4" />
               </a>
             </div>

@@ -35,12 +35,12 @@ export default function PartnerPage() {
   }, [user]);
 
   if (!enabled) return <Navigate to="/" replace />;
-  if (loading || (user && partner === undefined)) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-[#1A5FA8]" /></div>;
+  if (loading || (user && partner === undefined)) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-brand" /></div>;
   if (!user) return <Landing />;
   if (!partner && !starting) return <Landing loggedIn />;
 
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
+    <div className="-mb-24 bg-canvas pb-24">
       <ExitBar label="Partner portal" account />
       <PageBand title={partner ? partner.business_name : 'Start your partner application'} sub={partner ? statusLine(partner) : 'Step 2 of 6: tell us about your business. You can save and finish later.'} crumbs={[{ label: 'Partner portal' }]} />
       <div className={`${wrap} mt-6`}>
@@ -67,8 +67,8 @@ const statusLine = (p: Partner) => ({
 
 function Notice({ icon: I, tone, title, text }: { icon: typeof Clock; tone: 'blue' | 'red'; title: string; text: string }) {
   return (
-    <div className={`flex items-start gap-4 rounded-2xl p-6 ring-1 ${tone === 'blue' ? 'bg-white ring-line' : 'bg-red-50 ring-red-200'}`}>
-      <I className={`mt-0.5 h-7 w-7 shrink-0 ${tone === 'blue' ? 'text-[#1A5FA8]' : 'text-red-700'}`} />
+    <div className={`flex items-start gap-4 rounded-2xl p-6 ring-1 ${tone === 'blue' ? 'bg-surface ring-line' : 'bg-red-50 ring-red-200'}`}>
+      <I className={`mt-0.5 h-7 w-7 shrink-0 ${tone === 'blue' ? 'text-brand' : 'text-red-700'}`} />
       <div><h2 className="text-lg font-bold text-ink">{title}</h2><p className="mt-1 text-ink-soft">{text}</p></div>
     </div>
   );
@@ -86,12 +86,12 @@ function Landing({ loggedIn = false }: { loggedIn?: boolean }) {
   ];
   const cta = (
     <div className="flex flex-wrap gap-2">
-      <Link to={loggedIn ? '/partner?start=1' : `/register?next=${START}`} className="rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] px-5 py-3 font-bold text-white">Start my application</Link>
-      {!loggedIn && <Link to={`/login?next=${START}`} className="rounded-xl bg-white px-5 py-3 font-semibold text-[#1A5FA8] ring-1 ring-[#1A5FA8]/40">I have an account: log in</Link>}
+      <Link to={loggedIn ? '/partner?start=1' : `/register?next=${START}`} className="rounded-xl bg-brand hover:bg-brand-deep px-5 py-3 font-bold text-white">Start my application</Link>
+      {!loggedIn && <Link to={`/login?next=${START}`} className="rounded-xl bg-surface px-5 py-3 font-semibold text-brand ring-1 ring-brand/40">I have an account: log in</Link>}
     </div>
   );
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
+    <div className="-mb-24 bg-canvas pb-24">
       <ExitBar label="Partner with us" />
       <PageBand title="Partner with Mountain Planet" sub="List your hotel, lodge or homestay, or join as a transport or trekking partner. Free to join." crumbs={[{ label: 'Partner with us' }]}>
         <div className="mt-5">{cta}</div>
@@ -99,8 +99,8 @@ function Landing({ loggedIn = false }: { loggedIn?: boolean }) {
       <div className={`${wrap} mt-8 space-y-6`}>
         <ul className="grid gap-4 sm:grid-cols-3">
           {perks.map(({ I, h, p }) => (
-            <li key={h} className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line">
-              <I className="h-8 w-8 text-[#2A86D6]" />
+            <li key={h} className="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line">
+              <I className="h-8 w-8 text-brand-bright" />
               <h2 className="mt-3 text-lg font-bold text-ink">{h}</h2>
               <p className="mt-1 text-ink-soft">{p}</p>
             </li>
@@ -109,7 +109,7 @@ function Landing({ loggedIn = false }: { loggedIn?: boolean }) {
         <Journey />
         <Checklist />
         <PartnerFaq />
-        <div className="flex flex-col items-start gap-3 rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
           <p className="text-ink"><b>Ready to start?</b> {loggedIn ? 'Fill in your application. It takes about 10 minutes, and you can save and finish later.' : 'Create a free account, then fill in your application. It takes about 10 minutes.'}</p>
           {cta}
         </div>
@@ -143,26 +143,26 @@ function StartForm({ onStarted, onCancel }: { onStarted: () => void; onCancel: (
   const docs = requiredDocs(kind);
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-    <form onSubmit={start} className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+    <form onSubmit={start} className="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line sm:p-8">
       <h2 className="text-xl font-bold text-ink">What kind of business do you have?</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {KINDS.map(({ id, label, sub, I }) => (
           <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)}
-            className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${kind === id ? 'border-[#2A86D6] bg-[#EEF6FD]' : 'border-line hover:border-[#2A86D6]/50'}`}>
-            <I className={`h-6 w-6 shrink-0 ${kind === id ? 'text-[#1A5FA8]' : 'text-muted'}`} />
+            className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${kind === id ? 'border-brand-bright bg-sky' : 'border-line hover:border-brand-bright/50'}`}>
+            <I className={`h-6 w-6 shrink-0 ${kind === id ? 'text-brand' : 'text-muted'}`} />
             <span><b className="block text-ink">{label}</b><span className="text-[13px] text-muted">{sub}</span></span>
-            {kind === id && <CheckCircle2 className="ml-auto h-5 w-5 shrink-0 text-[#1A5FA8]" />}
+            {kind === id && <CheckCircle2 className="ml-auto h-5 w-5 shrink-0 text-brand" />}
           </button>
         ))}
       </div>
       <label className="mt-5 block max-w-md text-sm font-semibold text-ink">Business name
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="e.g. Annapurna View Lodge" className="mt-1.5 h-12 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-[#2A86D6] focus:ring-4 focus:ring-[#2A86D6]/15" />
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="e.g. Annapurna View Lodge" className="mt-1.5 h-12 w-full rounded-xl border border-line px-4 text-[15px] outline-none focus:border-brand-bright focus:ring-4 focus:ring-brand-bright/15" />
       </label>
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
-      <button type="submit" disabled={busy} className="mt-5 rounded-xl bg-[#1A5FA8] px-6 py-3 font-bold text-white hover:bg-[#164f8d] disabled:opacity-60">{busy ? 'Starting…' : 'Start my application'}</button>
-      <button type="button" onClick={onCancel} disabled={busy} className="ml-2 mt-5 rounded-xl px-6 py-3 font-semibold text-ink ring-1 ring-line hover:bg-[#F5F8FB]">Cancel</button>
+      <button type="submit" disabled={busy} className="mt-5 rounded-xl bg-brand px-6 py-3 font-bold text-white hover:bg-brand-deep disabled:opacity-60">{busy ? 'Starting…' : 'Start my application'}</button>
+      <button type="button" onClick={onCancel} disabled={busy} className="ml-2 mt-5 rounded-xl px-6 py-3 font-semibold text-ink ring-1 ring-line hover:bg-canvas">Cancel</button>
     </form>
-    <aside className="h-fit rounded-2xl bg-white p-6 shadow-card ring-1 ring-line">
+    <aside className="h-fit rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line">
       <h2 className="font-bold text-ink">What you will need</h2>
       <p className="mt-1 text-sm text-muted">For a {KINDS.find((k) => k.id === kind)?.label.toLowerCase()}. Not ready? Start now and save to finish later.</p>
       <ul className="mt-3 space-y-2 text-sm text-ink">

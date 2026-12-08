@@ -34,13 +34,13 @@ export default function AuthReturn() {
 
   if (!notice) return null;
   return (
-    <div role="status" className="fixed inset-x-3 top-3 z-[200] mx-auto flex max-w-xl items-start gap-3 rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-line">
+    <div role="status" className="fixed inset-x-3 top-3 z-[200] mx-auto flex max-w-xl items-start gap-3 rounded-2xl bg-surface p-4 shadow-2xl ring-1 ring-line">
       {notice === 'used' ? <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" /> : <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-600" />}
       <div className="min-w-0 flex-1 text-[14px] text-ink">
         {notice === 'used' ? (
           <><b>Your email is already confirmed and you are logged in.</b> That link had already been used, so you can ignore it.</>
         ) : (
-          <><b>This email link has expired or was already used.</b> If you already confirmed your email, just <Link to="/login" onClick={() => setClosed(true)} className="font-semibold text-[#1A5FA8] underline">log in</Link>. Otherwise sign up again to get a new link.</>
+          <><b>This email link has expired or was already used.</b> If you already confirmed your email, just <Link to="/login" onClick={() => setClosed(true)} className="font-semibold text-brand underline">log in</Link>. Otherwise sign up again to get a new link.</>
         )}
       </div>
       <button type="button" onClick={() => setClosed(true)} aria-label="Close" className="rounded-lg p-1 text-muted hover:bg-canvas"><X className="h-5 w-5" /></button>

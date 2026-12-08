@@ -63,16 +63,16 @@ function BookingDetail({ b, onDone }: { b: AdminBooking; onDone: () => void }) {
   const isPartner = !!b.partner_id;
 
   return (
-    <div className="mt-3 rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-line">
+    <div className="mt-3 rounded-xl bg-canvas p-4 ring-1 ring-line">
       <div className="grid gap-x-8 md:grid-cols-2">
         <div>
           <Row label="Customer">{b.name}</Row>
-          <Row label="Email"><a href={`mailto:${b.email}`} className="inline-flex items-center gap-1 text-[#1A5FA8] underline"><Mail className="h-3.5 w-3.5" />{b.email}</a></Row>
-          <Row label="Phone">{b.phone && <a href={`tel:${b.phone}`} className="inline-flex items-center gap-1 text-[#1A5FA8] underline"><Phone className="h-3.5 w-3.5" />{b.phone}</a>}</Row>
+          <Row label="Email"><a href={`mailto:${b.email}`} className="inline-flex items-center gap-1 text-brand underline"><Mail className="h-3.5 w-3.5" />{b.email}</a></Row>
+          <Row label="Phone">{b.phone && <a href={`tel:${b.phone}`} className="inline-flex items-center gap-1 text-brand underline"><Phone className="h-3.5 w-3.5" />{b.phone}</a>}</Row>
           <Row label="Requested">{when(b.created_at)}</Row>
           <Row label="Dates">{day(b.start_date)}{b.end_date ? ` → ${day(b.end_date)}` : ''}{b.start_time ? ` at ${b.start_time}` : ''}</Row>
           <Row label="Where">{[b.location, b.destination].filter(Boolean).join(' → ')}</Row>
-          {b.stay_slug && <Row label="Stay"><a href={`/book/${b.stay_slug}`} target="_blank" rel="noreferrer" className="text-[#1A5FA8] underline">{b.stay_slug}</a></Row>}
+          {b.stay_slug && <Row label="Stay"><a href={`/book/${b.stay_slug}`} target="_blank" rel="noreferrer" className="text-brand underline">{b.stay_slug}</a></Row>}
         </div>
         <div>
           <Row label="Guests">{b.guests}</Row>
@@ -90,13 +90,13 @@ function BookingDetail({ b, onDone }: { b: AdminBooking; onDone: () => void }) {
 
       <div className="mt-4 grid gap-4 border-t border-dashed border-line pt-4 md:grid-cols-2">
         <label className="block text-sm font-semibold text-ink md:col-span-2">Note for the customer (shown in their account and email)
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} className="mt-1.5 h-20 w-full rounded-xl border border-line px-3 py-2 text-[15px] font-normal outline-none focus:border-[#2A86D6]" />
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} className="mt-1.5 h-20 w-full rounded-xl border border-line px-3 py-2 text-[15px] font-normal outline-none focus:border-brand-bright" />
         </label>
         {!isPartner && (
           <div>
             <span className="text-sm font-semibold text-ink">Price (US$)</span>
             <div className="mt-1.5 flex gap-2">
-              <input type="number" min={0} value={quote} onChange={(e) => setQuote(e.target.value)} className="h-10 w-32 rounded-xl border border-line px-3 text-[15px] outline-none focus:border-[#2A86D6]" />
+              <input type="number" min={0} value={quote} onChange={(e) => setQuote(e.target.value)} className="h-10 w-32 rounded-xl border border-line px-3 text-[15px] outline-none focus:border-brand-bright" />
               <button type="button" disabled={busy} onClick={sendQuote} className={btn.primary}>Send price</button>
             </div>
             <p className="mt-1 text-xs text-muted">The customer can then accept and pay online.</p>
@@ -105,7 +105,7 @@ function BookingDetail({ b, onDone }: { b: AdminBooking; onDone: () => void }) {
         <div>
           <span className="text-sm font-semibold text-ink">Status</span>
           <div className="mt-1.5 flex gap-2">
-            <select value={status} onChange={(e) => setStatus(e.target.value as BookingStatus)} className="h-10 rounded-xl border border-line bg-white px-3 text-[15px] capitalize outline-none focus:border-[#2A86D6]">
+            <select value={status} onChange={(e) => setStatus(e.target.value as BookingStatus)} className="h-10 rounded-xl border border-line bg-surface px-3 text-[15px] capitalize outline-none focus:border-brand-bright">
               {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <button type="button" disabled={busy} onClick={() => run({ status, teamNote: note })} className={btn.plain}>Save</button>
@@ -143,10 +143,10 @@ export function EnquiriesPanel({ onChange }: { onChange: () => void }) {
               <Badge s={e.status} /><ChevronDown className={`h-5 w-5 text-muted transition ${open === e.id ? 'rotate-180' : ''}`} />
             </button>
             {open === e.id && (
-              <div className="mt-3 rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-line">
-                <Row label="Email"><a href={`mailto:${e.email}?subject=${encodeURIComponent('Your Nepal trip with Mountain Planet')}`} className="text-[#1A5FA8] underline">{e.email}</a></Row>
+              <div className="mt-3 rounded-xl bg-canvas p-4 ring-1 ring-line">
+                <Row label="Email"><a href={`mailto:${e.email}?subject=${encodeURIComponent('Your Nepal trip with Mountain Planet')}`} className="text-brand underline">{e.email}</a></Row>
                 <Row label="When">{e.start_date}</Row><Row label="Travellers">{e.travellers}</Row><Row label="Budget">{e.budget}</Row>
-                <Row label="Trips">{e.tour_slugs.length ? e.tour_slugs.map((s) => <a key={s} href={`/tour/${s}`} target="_blank" rel="noreferrer" className="mr-2 text-[#1A5FA8] underline">{s}</a>) : null}</Row>
+                <Row label="Trips">{e.tour_slugs.length ? e.tour_slugs.map((s) => <a key={s} href={`/tour/${s}`} target="_blank" rel="noreferrer" className="mr-2 text-brand underline">{s}</a>) : null}</Row>
                 {e.message && <p className="mt-2 whitespace-pre-line text-sm text-ink">{e.message}</p>}
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-dashed border-line pt-4">
                   <span className="self-center text-sm font-semibold text-ink">Mark as:</span>

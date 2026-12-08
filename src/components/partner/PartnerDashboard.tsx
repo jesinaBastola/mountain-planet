@@ -39,7 +39,7 @@ export default function PartnerDashboard({ partner }: { partner: Partner }) {
       <nav className="mb-5 flex gap-2 overflow-x-auto pb-1" aria-label="Partner sections">
         {TABS.map(({ id, label, I }) => (
           <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${tab === id ? 'bg-[#1A5FA8] text-white shadow' : 'bg-white text-ink ring-1 ring-line hover:ring-[#2A86D6]/50'}`}>
+            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${tab === id ? 'bg-brand text-white shadow' : 'bg-surface text-ink ring-1 ring-line hover:ring-brand-bright/50'}`}>
             <I className="h-4 w-4" /> {label}
           </button>
         ))}
@@ -50,7 +50,7 @@ export default function PartnerDashboard({ partner }: { partner: Partner }) {
       {tab !== 'bookings' && !canList && (
         <Box title="Listings are for hotels and homestays"><p className="text-ink-soft">Your partner account is for {partner.kind === 'cab' ? 'transport' : 'trekking'}. Our team assigns you bookings directly and you will see them under Booking requests.</p></Box>
       )}
-      {tab !== 'bookings' && canList && listing === undefined && <Loader2 className="h-7 w-7 animate-spin text-[#1A5FA8]" />}
+      {tab !== 'bookings' && canList && listing === undefined && <Loader2 className="h-7 w-7 animate-spin text-brand" />}
       {tab !== 'bookings' && canList && listing === null && <CreateListing partner={partner} onCreated={reloadListing} />}
       {tab === 'listing' && listing && <ListingEditor listing={listing} onChange={reloadListing} />}
       {tab === 'rooms' && listing && <Rooms slug={listing.slug} />}
@@ -70,7 +70,7 @@ function Bookings() {
     partnerBookings().then((r) => alive && setRows(r)).catch((e) => { if (alive) { setError(errorText(e)); setRows([]); } });
     return () => { alive = false; };
   }, []);
-  if (!rows) return <Loader2 className="h-7 w-7 animate-spin text-[#1A5FA8]" />;
+  if (!rows) return <Loader2 className="h-7 w-7 animate-spin text-brand" />;
   const pending = rows.filter((r) => r.partner_status === 'pending');
   const rest = rows.filter((r) => r.partner_status !== 'pending');
   return (
@@ -142,7 +142,7 @@ function CreateListing({ partner, onCreated }: { partner: Partner; onCreated: ()
     <Box title="Create your listing" sub="Your listing is the page travellers see on the website and in the app.">
       <p className="text-ink-soft">We will start it with your business details. Then add photos, a description and your rooms, and send it to us for a quick check.</p>
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
-      <button type="button" onClick={go} disabled={busy} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1A5FA8] px-5 py-3 font-bold text-white disabled:opacity-60"><Plus className="h-4 w-4" />{busy ? 'Creating…' : 'Create listing'}</button>
+      <button type="button" onClick={go} disabled={busy} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-bold text-white disabled:opacity-60"><Plus className="h-4 w-4" />{busy ? 'Creating…' : 'Create listing'}</button>
     </Box>
   );
 }
@@ -186,31 +186,31 @@ function ListingEditor({ listing, onChange }: { listing: Listing; onChange: () =
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-card ring-1 ring-line">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line">
         <div>
           <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${st.cls}`}>{st.label}</span>
           <p className="mt-1.5 text-ink-soft">{st.text}</p>
           {listing.review_note && (listing.status === 'rejected' || listing.status === 'draft') && <p className="mt-1 text-sm font-semibold text-red-700">Note from our team: {listing.review_note}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
-          {listing.status === 'live' && <Link to={`/book/${listing.slug}`} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#1A5FA8] ring-1 ring-[#1A5FA8]/40"><ExternalLink className="h-4 w-4" /> View page</Link>}
-          {(listing.status === 'draft' || listing.status === 'rejected') && <button type="button" disabled={!!busy} onClick={() => run('submit', async () => { await saveListing(listing.slug, f); await submitListing(listing.slug); }, 'Sent for review')} className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-b from-[#F7941D] to-[#EE6A12] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"><Send className="h-4 w-4" />{busy === 'submit' ? 'Sending…' : 'Send for review'}</button>}
+          {listing.status === 'live' && <Link to={`/book/${listing.slug}`} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-brand ring-1 ring-brand/40"><ExternalLink className="h-4 w-4" /> View page</Link>}
+          {(listing.status === 'draft' || listing.status === 'rejected') && <button type="button" disabled={!!busy} onClick={() => run('submit', async () => { await saveListing(listing.slug, f); await submitListing(listing.slug); }, 'Sent for review')} className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-deep px-4 py-2 text-sm font-bold text-white disabled:opacity-60"><Send className="h-4 w-4" />{busy === 'submit' ? 'Sending…' : 'Send for review'}</button>}
           {listing.status === 'live' && <button type="button" disabled={!!busy} onClick={() => run('pause', () => setListingPaused(listing.slug, true))} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink ring-1 ring-line"><Pause className="h-4 w-4" /> Pause</button>}
           {listing.status === 'paused' && <button type="button" disabled={!!busy} onClick={() => run('pause', () => setListingPaused(listing.slug, false))} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white"><Play className="h-4 w-4" /> Resume</button>}
         </div>
       </div>
       {(listing.status === 'draft' || listing.status === 'rejected') && (
-        <p className="flex items-start gap-2 text-sm text-ink-soft"><Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2A86D6]" />To send it for review you need at least 3 photos, a description of 40 characters or more, and at least one room.</p>
+        <p className="flex items-start gap-2 text-sm text-ink-soft"><Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-bright" />To send it for review you need at least 3 photos, a description of 40 characters or more, and at least one room.</p>
       )}
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">{error}</p>}
       {msg && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{msg}</p>}
 
       <Box title="Photos" sub={`${f.images.length} of 20 · the first photo is the cover. JPG, PNG or WebP up to 5 MB.`}
-        right={editable && <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#1A5FA8] ring-1 ring-[#1A5FA8]/40 hover:bg-[#EEF6FD]">{busy === 'photo' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={photos} disabled={!!busy} /></label>}>
+        right={editable && <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-brand ring-1 ring-brand/40 hover:bg-sky">{busy === 'photo' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={photos} disabled={!!busy} /></label>}>
         {f.images.length === 0 ? <p className="text-muted">No photos yet.</p> : (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {f.images.map((src, i) => (
-              <li key={src} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#EEF6FD]">
+              <li key={src} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sky">
                 <img src={src} alt="" className="h-full w-full object-cover" />
                 {i === 0 && <span className="absolute left-2 top-2 rounded bg-white/95 px-1.5 py-0.5 text-[11px] font-bold text-ink">Cover</span>}
                 {editable && (
@@ -236,19 +236,19 @@ function ListingEditor({ listing, onChange }: { listing: Listing; onChange: () =
           )}
           <Field label="Check-in time"><input type="time" className={inputCls} value={f.check_in_time?.slice(0, 5) ?? ''} onChange={(e) => set('check_in_time', e.target.value || null)} /></Field>
           <Field label="Check-out time"><input type="time" className={inputCls} value={f.check_out_time?.slice(0, 5) ?? ''} onChange={(e) => set('check_out_time', e.target.value || null)} /></Field>
-          <label className="flex items-center gap-2 text-sm font-semibold text-ink sm:col-span-2"><input type="checkbox" className="h-4 w-4 accent-[#1A5FA8]" checked={f.free_cancellation} onChange={(e) => set('free_cancellation', e.target.checked)} /> Free cancellation</label>
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink sm:col-span-2"><input type="checkbox" className="h-4 w-4 accent-brand" checked={f.free_cancellation} onChange={(e) => set('free_cancellation', e.target.checked)} /> Free cancellation</label>
           <Field label="House rules (optional)" wide><textarea className={`${inputCls} h-24 py-3`} value={f.house_rules ?? ''} onChange={(e) => set('house_rules', e.target.value || null)} maxLength={2000} /></Field>
           <div className="sm:col-span-2">
             <p className="text-sm font-semibold text-ink">Amenities</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {AMENITIES.map((a) => {
                 const on = f.amenities.includes(a);
-                return <button type="button" key={a} aria-pressed={on} onClick={() => set('amenities', on ? f.amenities.filter((x) => x !== a) : [...f.amenities, a])} className={`rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${on ? 'bg-[#1A5FA8] text-white ring-[#1A5FA8]' : 'bg-white text-ink ring-line'}`}>{a}</button>;
+                return <button type="button" key={a} aria-pressed={on} onClick={() => set('amenities', on ? f.amenities.filter((x) => x !== a) : [...f.amenities, a])} className={`rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${on ? 'bg-brand text-white ring-brand' : 'bg-surface text-ink ring-line'}`}>{a}</button>;
               })}
             </div>
           </div>
         </fieldset>
-        {editable && <button type="button" onClick={save} disabled={!!busy} className="mt-5 rounded-xl bg-[#1A5FA8] px-5 py-2.5 font-bold text-white hover:bg-[#164f8d] disabled:opacity-60">{busy === 'save' ? 'Saving…' : 'Save changes'}</button>}
+        {editable && <button type="button" onClick={save} disabled={!!busy} className="mt-5 rounded-xl bg-brand px-5 py-2.5 font-bold text-white hover:bg-brand-deep disabled:opacity-60">{busy === 'save' ? 'Saving…' : 'Save changes'}</button>}
       </Box>
     </div>
   );
@@ -288,24 +288,24 @@ function Rooms({ slug }: { slug: string }) {
   };
   const setR = <K extends keyof RoomInput>(k: K, v: RoomInput[K]) => setEdit((e) => (e ? { ...e, r: { ...e.r, [k]: v } } : e));
 
-  if (!rooms) return <Loader2 className="h-7 w-7 animate-spin text-[#1A5FA8]" />;
+  if (!rooms) return <Loader2 className="h-7 w-7 animate-spin text-brand" />;
   return (
     <Box title="Rooms & prices" sub="Each room type has a normal price per night. Change prices for single dates in the Calendar."
-      right={!edit && <button type="button" onClick={() => setEdit({ r: { ...EMPTY_ROOM } })} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A5FA8] px-3 py-2 text-sm font-bold text-white"><Plus className="h-4 w-4" /> Add room type</button>}>
+      right={!edit && <button type="button" onClick={() => setEdit({ r: { ...EMPTY_ROOM } })} className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-bold text-white"><Plus className="h-4 w-4" /> Add room type</button>}>
       {error && <p role="alert" className="mb-3 text-sm font-semibold text-red-700">{error}</p>}
       {edit && (
-        <div className="mb-5 rounded-xl border border-[#2A86D6]/40 bg-[#F5FAFF] p-4">
+        <div className="mb-5 rounded-xl border border-brand-bright/40 bg-canvas p-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Room name"><input className={inputCls} value={edit.r.name} onChange={(e) => setR('name', e.target.value)} maxLength={80} placeholder="e.g. Deluxe Mountain View" /></Field>
             <Field label="Beds"><input className={inputCls} value={edit.r.beds ?? ''} onChange={(e) => setR('beds', e.target.value)} maxLength={80} /></Field>
             <Field label="Price per night (NPR)"><input type="number" min={100} max={10000000} className={inputCls} value={edit.r.price_npr} onChange={(e) => setR('price_npr', Number(e.target.value))} /></Field>
             <Field label="How many rooms of this type"><input type="number" min={1} max={500} className={inputCls} value={edit.r.units} onChange={(e) => setR('units', Number(e.target.value))} /></Field>
             <Field label="Max guests per room"><input type="number" min={1} max={20} className={inputCls} value={edit.r.max_guests} onChange={(e) => setR('max_guests', Number(e.target.value))} /></Field>
-            <label className="flex items-center gap-2 self-end pb-3 text-sm font-semibold text-ink"><input type="checkbox" className="h-4 w-4 accent-[#1A5FA8]" checked={edit.r.breakfast_included} onChange={(e) => setR('breakfast_included', e.target.checked)} /> Breakfast included</label>
+            <label className="flex items-center gap-2 self-end pb-3 text-sm font-semibold text-ink"><input type="checkbox" className="h-4 w-4 accent-brand" checked={edit.r.breakfast_included} onChange={(e) => setR('breakfast_included', e.target.checked)} /> Breakfast included</label>
             <Field label="Description (optional)" wide><textarea className={`${inputCls} h-20 py-2`} value={edit.r.description ?? ''} onChange={(e) => setR('description', e.target.value)} maxLength={1000} /></Field>
           </div>
           <div className="mt-4 flex gap-2">
-            <button type="button" onClick={save} disabled={busy} className="rounded-lg bg-[#1A5FA8] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{busy ? 'Saving…' : 'Save room'}</button>
+            <button type="button" onClick={save} disabled={busy} className="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{busy ? 'Saving…' : 'Save room'}</button>
             <button type="button" onClick={() => setEdit(null)} className="rounded-lg px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line">Cancel</button>
           </div>
         </div>
@@ -319,7 +319,7 @@ function Rooms({ slug }: { slug: string }) {
                 <p className="text-sm text-muted">{r.units} room(s) · up to {r.max_guests} guests{r.beds ? ` · ${r.beds}` : ''}{r.breakfast_included ? ' · breakfast' : ''}</p>
               </div>
               <b className="text-ink">{npr(r.price_npr)}<span className="text-sm font-normal text-muted"> / night</span></b>
-              <button type="button" aria-label={`Edit ${r.name}`} onClick={() => setEdit({ id: r.id, r: { name: r.name, description: r.description, max_guests: r.max_guests, beds: r.beds, units: r.units, price_npr: r.price_npr, breakfast_included: r.breakfast_included, amenities: r.amenities, images: r.images } })} className="rounded-lg p-2 text-ink ring-1 ring-line hover:bg-[#EEF6FD]"><Pencil className="h-4 w-4" /></button>
+              <button type="button" aria-label={`Edit ${r.name}`} onClick={() => setEdit({ id: r.id, r: { name: r.name, description: r.description, max_guests: r.max_guests, beds: r.beds, units: r.units, price_npr: r.price_npr, breakfast_included: r.breakfast_included, amenities: r.amenities, images: r.images } })} className="rounded-lg p-2 text-ink ring-1 ring-line hover:bg-sky"><Pencil className="h-4 w-4" /></button>
               <button type="button" aria-label={`Delete ${r.name}`} onClick={() => del(r.id)} className="rounded-lg p-2 text-red-700 ring-1 ring-red-200 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
             </li>
           ))}
@@ -373,7 +373,7 @@ function Calendar({ slug }: { slug: string }) {
     try { await setRoomDays(room, sel, change); setSel([]); setPrice(''); await load(); } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   };
 
-  if (!rooms) return <Loader2 className="h-7 w-7 animate-spin text-[#1A5FA8]" />;
+  if (!rooms) return <Loader2 className="h-7 w-7 animate-spin text-brand" />;
   if (!rooms.length) return <Box title="Calendar"><p className="text-muted">Add a room type first, then you can open, close and price single dates here.</p></Box>;
   const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0, 0, 0, 0);
 
@@ -393,7 +393,7 @@ function Calendar({ slug }: { slug: string }) {
           const past = d < today;
           const on = sel.includes(d);
           const full = info && info.booked >= info.units;
-          const cls = past ? 'bg-slate-50 text-slate-300' : on ? 'bg-[#1A5FA8] text-white ring-[#1A5FA8]' : info?.closed ? 'bg-red-50 text-red-800 ring-red-200' : full ? 'bg-amber-50 text-amber-800 ring-amber-200' : info?.special ? 'bg-violet-50 text-violet-800 ring-violet-200' : 'bg-white text-ink ring-line hover:ring-[#2A86D6]';
+          const cls = past ? 'bg-slate-50 text-slate-300' : on ? 'bg-brand text-white ring-brand' : info?.closed ? 'bg-red-50 text-red-800 ring-red-200' : full ? 'bg-amber-50 text-amber-800 ring-amber-200' : info?.special ? 'bg-violet-50 text-violet-800 ring-violet-200' : 'bg-surface text-ink ring-line hover:ring-brand-bright';
           return (
             <button key={d} type="button" disabled={past || !info} onClick={() => toggle(d)} aria-pressed={on}
               className={`flex min-h-[64px] flex-col items-start rounded-lg p-1.5 text-left ring-1 transition sm:min-h-[76px] sm:p-2 ${cls}`}>
@@ -410,12 +410,12 @@ function Calendar({ slug }: { slug: string }) {
       </div>
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
       {sel.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-end gap-2 rounded-xl bg-[#F5FAFF] p-4 ring-1 ring-[#2A86D6]/30">
+        <div className="mt-4 flex flex-wrap items-end gap-2 rounded-xl bg-canvas p-4 ring-1 ring-brand-bright/30">
           <span className="w-full text-sm font-semibold text-ink">{sel.length} date(s) selected</span>
           <button type="button" disabled={busy} onClick={() => apply({ closed: true })} className="rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-60">Close dates</button>
           <button type="button" disabled={busy} onClick={() => apply({ closed: false })} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-60">Open dates</button>
           <label className="text-sm font-semibold text-ink">Special price (NPR)<input type="number" min={100} value={price} onChange={(e) => setPrice(e.target.value)} className={`${inputCls} mt-1 h-10 w-36`} /></label>
-          <button type="button" disabled={busy || Number(price) < 100} onClick={() => apply({ price: Number(price) })} className="rounded-lg bg-[#1A5FA8] px-3 py-2 text-sm font-bold text-white disabled:opacity-60">Set price</button>
+          <button type="button" disabled={busy || Number(price) < 100} onClick={() => apply({ price: Number(price) })} className="rounded-lg bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-60">Set price</button>
           <button type="button" disabled={busy} onClick={() => apply({ resetPrice: true })} className="rounded-lg px-3 py-2 text-sm font-semibold text-ink ring-1 ring-line">Normal price</button>
           <button type="button" onClick={() => setSel([])} className="ml-auto text-sm font-semibold text-muted underline">Clear</button>
         </div>
