@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, MapPin, Quote, Star, Trash2, X } from 'lucide-react';
 import { tours } from '../data/tours';
@@ -42,12 +42,12 @@ export function StoryCard({ story, onOpen, index = 0 }: { story: Story; onOpen: 
       viewport={{ once: true, margin: '-40px' }}
       transition={{ delay: Math.min(index, 8) * 0.04 }}
       aria-label={`Read ${story.name}’s story${story.trip ? ` about ${story.trip}` : ''}`}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-[28px] bg-white text-left shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-[28px] bg-surface text-left shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift"
     >
       {story.photos[0] && (
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-sage">
           <img src={story.photos[0]} alt={`${story.name}${story.trip ? ` on ${story.trip}` : ''}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/30 via-transparent to-transparent" />
           {story.photos.length > 1 && (
             <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-ink backdrop-blur">
               <Camera className="h-3.5 w-3.5" /> {story.photos.length}
@@ -90,7 +90,12 @@ export function StoryLightbox({ story, onClose }: { story: Story | null; onClose
   const [i, setI] = useState(0);
   const { toast } = useStore();
   useLockScroll(!!story);
-  useEffect(() => setI(0), [story]);
+  // start at the first photo whenever a different story opens (state adjusted during render, no effect needed)
+  const [shown, setShown] = useState(story);
+  if (story !== shown) {
+    setShown(story);
+    setI(0);
+  }
   useEffect(() => {
     if (!story) return;
     const n = story.photos.length;
@@ -116,8 +121,8 @@ export function StoryLightbox({ story, onClose }: { story: Story | null; onClose
               )}
               {story.photos.length > 1 && (
                 <>
-                  <button onClick={() => setI((x) => (x - 1 + story.photos.length) % story.photos.length)} className="absolute left-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-white" aria-label="Previous photo"><ChevronLeft className="h-5 w-5" /></button>
-                  <button onClick={() => setI((x) => (x + 1) % story.photos.length)} className="absolute right-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-white" aria-label="Next photo"><ChevronRight className="h-5 w-5" /></button>
+                  <button onClick={() => setI((x) => (x - 1 + story.photos.length) % story.photos.length)} className="absolute left-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-surface" aria-label="Previous photo"><ChevronLeft className="h-5 w-5" /></button>
+                  <button onClick={() => setI((x) => (x + 1) % story.photos.length)} className="absolute right-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-surface" aria-label="Next photo"><ChevronRight className="h-5 w-5" /></button>
                   <div className="absolute bottom-3 flex gap-1.5">
                     {story.photos.map((_, k) => (
                       <button key={k} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-6 bg-gold' : 'w-2 bg-white/60'}`} aria-label={`Photo ${k + 1}`} />
@@ -175,7 +180,8 @@ export function ShareStoryModal({ open, onClose }: { open: boolean; onClose: () 
   const [rating, setRating] = useState(5);
   const [text, setText] = useState('');
   const [files, setFiles] = useState<File[]>([]);
-  const [previews, setPreviews] = useState<string[]>([]);
+  // preview URLs follow the chosen files; they are released when the files change or the form closes
+  const previews = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
   const [consent, setConsent] = useState(false);
   const [honey, setHoney] = useState('');
   const [busy, setBusy] = useState(false);
@@ -185,11 +191,7 @@ export function ShareStoryModal({ open, onClose }: { open: boolean; onClose: () 
   const inputRef = useRef<HTMLInputElement>(null);
   useLockScroll(open);
 
-  useEffect(() => {
-    const urls = files.map((f) => URL.createObjectURL(f));
-    setPreviews(urls);
-    return () => urls.forEach((u) => URL.revokeObjectURL(u));
-  }, [files]);
+  useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
 
   useEffect(() => {
     if (!open) return;
@@ -243,7 +245,7 @@ export function ShareStoryModal({ open, onClose }: { open: boolean; onClose: () 
         <motion.div className="fixed inset-0 z-[90] flex items-end justify-center bg-night/80 backdrop-blur-sm sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close} role="dialog" aria-modal="true" aria-labelledby="share-title">
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-t-[28px] bg-paper p-6 sm:rounded-[28px] sm:p-8">
             <div className="relative -mx-6 -mt-6 flex flex-col items-center rounded-t-[28px] bg-cream px-6 pb-6 pt-5 text-center text-ink sm:-mx-8 sm:-mt-8 sm:px-8">
-              <button onClick={close} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-sm hover:bg-sage" aria-label="Close"><X className="h-5 w-5" /></button>
+              <button onClick={close} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-surface text-ink shadow-sm hover:bg-sage" aria-label="Close"><X className="h-5 w-5" /></button>
               <img src="/logo-full-dark.webp" alt="Mountain Planet — Heaven is a myth, Himalayas are real" className="h-28 w-auto sm:h-32" />
               <p className="mt-4 text-xs font-bold uppercase tracking-[0.25em] text-gold-deep">Traveller stories</p>
               <h2 id="share-title" className="mt-1 font-display text-3xl font-semibold tracking-tight">Share your MP story</h2>
@@ -252,7 +254,7 @@ export function ShareStoryModal({ open, onClose }: { open: boolean; onClose: () 
             {done ? (
               <div className="py-10 text-center">
                 <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sage text-3xl">🏔️</div>
-                <h3 className="mt-5 font-display text-2xl font-semibold">Dhanyabad, {name.split(' ')[0]}!</h3>
+                <h3 className="mt-5 font-display text-2xl font-semibold">Thank you, {name.split(' ')[0]}!</h3>
                 <p className="mx-auto mt-2 max-w-md text-muted">
                   {done === 'published'
                     ? 'Your story and photos are now on the Traveller Stories wall.'

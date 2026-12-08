@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { useT } from '../i18n';
 import { WhatsAppIcon } from './BookingWidget';
 import { waLink, WHATSAPP_DISPLAY } from '../data/services';
 import { getTour, getGuide } from '../data/tours';
@@ -35,16 +36,17 @@ export function usePageEnquiry() {
 /** Floating WhatsApp button, shown on every page (bottom-left, so it never covers the Planet AI button). */
 export function WhatsAppFloat() {
   const msg = usePageEnquiry();
+  const t = useT();
   return (
     <a
       href={waLink(msg)}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Chat with Mountain Planet Nepal on WhatsApp (${WHATSAPP_DISPLAY})`}
-      className="wa-ring group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-[60] flex items-center gap-2 rounded-full bg-whatsapp p-3 text-[#073B1C] shadow-[0_14px_34px_-10px_rgba(37,211,102,.7)] transition hover:-translate-y-0.5 md:bottom-6 md:left-6 md:py-3 md:pl-3 md:pr-5"
+      aria-label={`${t('float.whatsapp')} (${WHATSAPP_DISPLAY})`}
+      title={t('float.whatsapp')}
+      className="wa-ring group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] start-4 z-[60] grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-[#073B1C] shadow-[0_14px_34px_-12px_rgba(37,211,102,.75)] transition duration-300 hover:-translate-y-0.5 md:bottom-6 md:start-6"
     >
       <WhatsAppIcon className="h-7 w-7" />
-      <span className="hidden flex-col leading-tight md:flex"><span className="text-sm font-bold">WhatsApp us</span><span className="text-[11px] font-medium opacity-80">Chat with our team</span></span>
     </a>
   );
 }

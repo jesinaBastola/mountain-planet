@@ -3,9 +3,11 @@ import { motion } from 'framer-motion';
 import { Share2, Clock, BookOpen, Mountain, Heart, MapPin, Gauge, ArrowRight, CalendarDays } from 'lucide-react';
 import type { Tour, Guide } from '../data/tours';
 import { useStore, shareLink } from '../lib/store';
+import { useT } from '../i18n';
 
 export function SaveButton({ slug, className = '', variant = 'pill' }: { slug: string; className?: string; variant?: 'pill' | 'icon' }) {
   const { isSaved, toggleSave } = useStore();
+  const tr = useT();
   const saved = isSaved(slug);
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -17,8 +19,8 @@ export function SaveButton({ slug, className = '', variant = 'pill' }: { slug: s
       <button
         onClick={onClick}
         aria-pressed={saved}
-        aria-label={saved ? 'Remove from saved trips' : 'Save this trip'}
-        className={`grid h-10 w-10 place-items-center rounded-full shadow-sm backdrop-blur transition active:scale-90 ${saved ? 'bg-forest-deep text-white' : 'bg-white/90 text-forest-deep hover:bg-white'} ${className}`}
+        aria-label={saved ? tr('ui.unsave') : tr('ui.saveTrip')}
+        className={`grid h-10 w-10 place-items-center rounded-full shadow-sm backdrop-blur transition active:scale-90 ${saved ? 'bg-forest-deep text-white' : 'bg-white/90 text-forest-deep hover:bg-surface'} ${className}`}
       >
         <Heart className={`h-[18px] w-[18px] ${saved ? 'fill-current' : ''}`} />
       </button>
@@ -33,7 +35,7 @@ export function SaveButton({ slug, className = '', variant = 'pill' }: { slug: s
       } ${className}`}
     >
       <Heart className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />
-      {saved ? 'Saved' : 'Save'}
+      {saved ? tr('ui.saved') : tr('ui.save')}
     </button>
   );
 }
@@ -43,13 +45,13 @@ const dayLabel = (n: number) => (n === 1 ? '1 day' : `${n} days`);
 /** Featured tour card used on the home page: fixed image ratio so rows line up. */
 export function TourCard({ tour }: { tour: Tour }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-surface shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/3] overflow-hidden bg-sage">
         <img src={tour.img} alt={tour.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-transparent" />
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink backdrop-blur">{tour.category}</span>
         <SaveButton slug={tour.slug} variant="icon" className="absolute right-4 top-4 z-10" />
-        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-forest-deep shadow-sm">
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-bold text-forest-deep shadow-sm">
           <CalendarDays className="h-3.5 w-3.5" /> {dayLabel(tour.days)}
         </span>
       </div>
@@ -115,7 +117,7 @@ export function TourPin({ tour, index = 0 }: { tour: Tour; index?: number }) {
                 shareLink(`/tour/${tour.slug}`, tour.title, toast);
               }}
               aria-label="Share"
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink hover:bg-white"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink hover:bg-surface"
             >
               <Share2 className="h-4 w-4" />
             </button>
