@@ -1,31 +1,24 @@
-import { PortalHero, PortalOffers, PortalInfo, PortalStories, PortalQuickLinks } from '../components/home/HomePortal';
-import { TopFlightRoutes, FavouritePlacesToStay, HotelsForEveryMood, WhyBookWithUs, TravelGuides, HeritageRail, FestivalsRail } from '../components/portalSections';
-import { TrendingDestinationsPastel, KailashPackages, SpecialYatra, NepalTourPackages, TalkToExpert } from '../components/yatraSections';
+import Hero from '../components/home/Hero';
+import { Destinations, Experiences, Packages, Stays, Janakpur, WhyUs, Reviews, Inspiration, Contact } from '../components/home/Sections';
 
 /**
- * Home page: travel-portal search and sections, plus pilgrimage sections
- * (trending destinations, Kailash Mansarovar, special yatra, Nepal tour packages, talk to an expert).
+ * Home page, in reading order: hero photo slider with search → popular destinations → featured tour packages →
+ * hotels and homestays → travel experiences → Janakpur and the Ramayana Circuit → why choose us →
+ * genuine customer stories → travel stories and guides → contact and newsletter (the footer follows).
  */
 export default function Home() {
   return (
-    <div className="-mb-24 bg-white pb-4">
-      <PortalHero />
-      <PortalOffers />
-      <TrendingDestinationsPastel />
-      <KailashPackages />
-      <SpecialYatra />
-      <NepalTourPackages />
-      <TopFlightRoutes />
-      <PortalInfo />
-      <HeritageRail />
-      <FavouritePlacesToStay />
-      <HotelsForEveryMood />
-      <FestivalsRail />
-      <TalkToExpert />
-      <TravelGuides />
-      <WhyBookWithUs />
-      <PortalStories />
-      <PortalQuickLinks />
-    </div>
+    <>
+      <Hero />
+      <Destinations />
+      <Packages />
+      <Stays />
+      <Experiences />
+      <Janakpur />
+      <WhyUs />
+      <Reviews />
+      <Inspiration />
+      <Contact />
+    </>
   );
 }

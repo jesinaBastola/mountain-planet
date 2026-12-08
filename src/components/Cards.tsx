@@ -26,14 +26,14 @@ export function PackageCard({ item }: { item: PackageItem }) {
     ? enquiryText(`${item.tour.title} (${item.tour.days} days)`, {})
     : enquiryText(item.title, {});
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-surface shadow-card ring-1 ring-line/70 transition duration-500 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[16/11] overflow-hidden bg-sage">
         {isTour ? (
           <img src={item.tour.img} alt={item.tour.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
         ) : (
           <ArtFor kind={item.art} className="h-full w-full transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
         )}
-        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
           <CalendarDays className="h-3.5 w-3.5 text-forest" /> {isTour ? (item.tour.days === 1 ? '1 day' : `${item.tour.days} days`) : 'Tailor-made length'}
         </span>
         {isTour && <SaveButton slug={item.tour.slug} variant="icon" className="absolute right-4 top-4" />}
@@ -86,7 +86,7 @@ export function StayCategoryCard({ c, compact = false }: { c: StayCategory; comp
     return (
       <Link to={`/stays#${c.id}`} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[26px] p-4 text-white shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift">
         {c.img && <img src={c.img} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/80 via-night/15 to-transparent" />
         <h3 className="font-display text-xl font-semibold leading-tight">{c.title}</h3>
         <span className="mt-1 text-xs text-white/85">{c.bestFor}</span>
       </Link>
@@ -101,7 +101,7 @@ export function StayCategoryCard({ c, compact = false }: { c: StayCategory; comp
         <p className={`mt-3 flex items-center gap-1.5 text-xs font-semibold ${tone.accent}`}><Users className="h-4 w-4" /> Best for: {c.bestFor}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <WhatsAppButton size="sm" label="Enquire" message={enquiryText(c.title, { Destination: '', Dates: '', Guests: '' })} />
-          <Link to={`/plan?msg=${encodeURIComponent(enquiryText(c.title, {}))}`} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:text-forest-deep">Email enquiry</Link>
+          <Link to={`/plan?msg=${encodeURIComponent(enquiryText(c.title, {}))}`} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:text-forest-deep">Email enquiry</Link>
         </div>
       </div>
     </article>
@@ -110,7 +110,7 @@ export function StayCategoryCard({ c, compact = false }: { c: StayCategory; comp
 
 export function PropertyCard({ p }: { p: Property }) {
   return (
-    <article className="overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-line/70">
+    <article className="overflow-hidden rounded-[28px] bg-surface shadow-card ring-1 ring-line/70">
       {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
       <div className="p-6">
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep"><MapPin className="h-3.5 w-3.5" /> {p.location}</p>

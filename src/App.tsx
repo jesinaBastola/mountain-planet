@@ -10,8 +10,9 @@ import Footer from './components/Footer';
 import SherpaAI from './components/SherpaAI';
 import Home from './pages/Home';
 import { WhatsAppFloat } from './components/WhatsApp';
-import MobileTabBar from './components/MobileTabBar';
 import { PageLoader } from './components/ui';
+import { ThemeProvider } from './lib/theme';
+import { I18nProvider } from './i18n';
 
 // Every page except Home is loaded on demand, so the first visit downloads less.
 const Explore = lazy(() => import('./pages/Explore'));
@@ -91,11 +92,10 @@ function ScrollTop() {
   return null;
 }
 
-/** On the first visit (when the intro plays), start from the home page behind it. Later refreshes stay on their page. */
+/** On a full page load / refresh, always start from the home page (behind the intro). */
 function StartAtHome() {
   const navigate = useNavigate();
   useEffect(() => {
-    if (introSeen()) return;
     // Account pages (and emailed reset links) must open where they point.
     if (/^\/(login|register|forgot-password|reset-password|account|book|partner|admin)\b/.test(window.location.pathname)) return;
     if (window.location.pathname !== '/' || window.location.search || window.location.hash) {
@@ -110,7 +110,7 @@ function StartAtHome() {
 function AppRoutes() {
   const { pathname } = useLocation();
   return (
-    <motion.div key={/^\/(login|register)$/.test(pathname) ? 'auth' : pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
+    <motion.div key={/^\/(login|register)$/.test(pathname) ? 'auth' : pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -163,6 +163,8 @@ export default function App() {
   const [ready, setReady] = useState(introSeen);
   return (
     <BrowserRouter>
+      <ThemeProvider>
+      <I18nProvider>
       <MotionConfig reducedMotion="user">
       <AuthProvider>
       <StoreProvider>
@@ -171,15 +173,16 @@ export default function App() {
         <Intro ready={ready} setReady={setReady} />
         <ScrollTop />
         <Header />
-        <main className="min-h-[60vh]">
+        <main id="main" className="min-h-[60vh]">
           {ready && <AppRoutes />}
         </main>
         <Footer />
         <CustomerFloats />
-        <MobileTabBar />
       </StoreProvider>
       </AuthProvider>
       </MotionConfig>
+      </I18nProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

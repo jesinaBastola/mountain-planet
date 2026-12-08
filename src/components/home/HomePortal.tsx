@@ -47,11 +47,11 @@ export function PortalHero() {
       <div className="hidden md:block">
         <BookingWidget overlap={false} portal fixed bg="/img/hero/poonhill-panorama.jpg" heading="Holidays in Nepal, planned by locals" />
         {/* light strip of extra links under the band */}
-        <nav aria-label="More ways to plan" className="border-b border-line bg-white">
+        <nav aria-label="More ways to plan" className="border-b border-line bg-surface">
           <ul className={`${wrap} no-scrollbar flex items-center gap-6 overflow-x-auto py-2.5`}>
             {STRIP.map(({ label, to, icon: I, tone }) => (
               <li key={label} className="shrink-0">
-                <Link to={to} className="group flex items-center gap-2 text-[14.5px] font-semibold text-ink transition hover:text-[#1A5FA8]">
+                <Link to={to} className="group flex items-center gap-2 text-[14.5px] font-semibold text-ink transition hover:text-brand">
                   <ServiceIcon icon={I} tone={tone} size={28} /> {label}
                 </Link>
               </li>
@@ -65,7 +65,7 @@ export function PortalHero() {
         <ul className="grid grid-cols-3 gap-2.5">
           {tiles.map(({ label, sub, to, icon: I, tone }) => (
             <li key={label}>
-              <Link to={to} className="relative flex h-[118px] flex-col overflow-hidden rounded-2xl bg-white p-3 shadow-card ring-1 ring-line active:scale-[.98]">
+              <Link to={to} className="relative flex h-[118px] flex-col overflow-hidden rounded-2xl bg-surface p-3 shadow-card ring-1 ring-line active:scale-[.98]">
                 <b className="text-[15px] font-bold text-ink">{label}</b>
                 <span className="text-[11px] font-semibold text-forest">{sub}</span>
                 <ServiceIcon icon={I} tone={tone} size={52} className="absolute bottom-2.5 right-2.5" />
@@ -73,7 +73,7 @@ export function PortalHero() {
             </li>
           ))}
         </ul>
-        <ul className="mt-3 grid grid-cols-4 gap-y-4 rounded-2xl bg-white px-2 py-4 shadow-card ring-1 ring-line">
+        <ul className="mt-3 grid grid-cols-4 gap-y-4 rounded-2xl bg-surface px-2 py-4 shadow-card ring-1 ring-line">
           {more.map(({ label, to, icon: I, tone }) => (
             <li key={label}>
               <Link to={to} className="group flex flex-col items-center gap-1.5 text-center text-[12px] font-semibold leading-tight text-ink">
@@ -115,22 +115,22 @@ export function PortalOffers() {
         <div role="tablist" aria-label="Filter offers" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
           {kinds.map((k) => (
             <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}
-              className={`shrink-0 rounded-full px-4 py-1.5 text-[15px] font-semibold transition ${kind === k ? 'bg-[#2A86D6] text-white' : 'text-ink hover:text-[#1A5FA8]'}`}>
+              className={`shrink-0 rounded-full px-4 py-1.5 text-[15px] font-semibold transition ${kind === k ? 'bg-brand-bright text-white' : 'text-ink hover:text-brand'}`}>
               {k === 'All' ? 'Best Offers' : k}
             </button>
           ))}
         </div>
-        <Link to="/explore" className="hidden shrink-0 text-[15px] font-semibold text-[#1A5FA8] underline underline-offset-4 md:inline">View all</Link>
+        <Link to="/explore" className="hidden shrink-0 text-[15px] font-semibold text-brand underline underline-offset-4 md:inline">View all</Link>
       </div>
       <div className="mt-6">
         <Rail label="offers">
           {shown.map((p) => (
-            <Link key={p.id} to={p.to} className="group flex w-[82%] shrink-0 flex-col overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-line transition hover:-translate-y-0.5 sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)]">
+            <Link key={p.id} to={p.to} className="group flex w-[82%] shrink-0 flex-col overflow-hidden rounded-xl bg-surface shadow-card ring-1 ring-line transition hover:-translate-y-0.5 sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)]">
               <span className="relative block aspect-[16/8] overflow-hidden">
                 {p.img
                   ? <img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   : <span className={`grid h-full w-full place-items-center ${TONES[p.tone].bg}`}><img src="/logo-mark.webp" alt="" className="h-14 w-auto opacity-80" /></span>}
-                <span className="absolute inset-0 bg-gradient-to-r from-[#0E3350]/80 via-[#0E3350]/30 to-transparent" aria-hidden />
+                <span className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/30 to-transparent" aria-hidden />
                 <span className="absolute left-4 top-4 max-w-[70%] text-white">
                   <span className="block text-[12px] font-semibold uppercase tracking-wider text-white/80">{p.eyebrow}</span>
                   <b className="mt-1 block text-[20px] font-bold leading-tight">{p.title}</b>
@@ -140,7 +140,7 @@ export function PortalOffers() {
                 <span className="line-clamp-2 text-[14px] leading-snug text-ink">{p.text}</span>
                 <span className="mt-auto flex items-center justify-between pt-3 text-[13px]">
                   <span className="text-muted">{p.endsOn ? `Valid till: ${new Date(`${p.endsOn}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Plan with our team'}</span>
-                  <span className="inline-flex items-center gap-1 font-bold text-ink group-hover:text-[#1A5FA8]">{p.cta} <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="inline-flex items-center gap-1 font-bold text-ink group-hover:text-brand">{p.cta} <ArrowRight className="h-3.5 w-3.5" /></span>
                 </span>
               </span>
             </Link>
@@ -157,14 +157,14 @@ export function PortalInfo() {
   return (
     <section aria-label="Helpful information" className={`${wrap} mt-8 grid gap-3 md:grid-cols-2`}>
       <a href={waLink('Hello Mountain Planet Nepal, I would like to change or ask about my booking.')} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-2xl bg-canvas p-4 ring-1 ring-line transition hover:ring-accent/40">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-accent-deep ring-1 ring-line"><Info className="h-5 w-5" /></span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-accent-deep ring-1 ring-line"><Info className="h-5 w-5" /></span>
         <span className="min-w-0 text-sm text-ink-soft">
           <b className="block text-ink">Already booked with us?</b>
           To change dates or ask about your trip, message our team on WhatsApp. <span className="font-semibold text-accent-deep group-hover:underline">Click here…</span>
         </span>
       </a>
       <Link to="/flights" className="group flex items-center gap-4 rounded-2xl bg-canvas p-4 ring-1 ring-line transition hover:ring-accent/40">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-accent-deep ring-1 ring-line"><CloudSun className="h-5 w-5" /></span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-accent-deep ring-1 ring-line"><CloudSun className="h-5 w-5" /></span>
         <span className="min-w-0 text-sm text-ink-soft">
           <b className="block text-ink">Mountain flights depend on the weather</b>
           Lukla and Jomsom flights often change at short notice. Read what to expect. <span className="font-semibold text-accent-deep group-hover:underline">Click here…</span>
@@ -198,7 +198,7 @@ export function PortalPackages() {
         <div role="tablist" aria-label="Filter packages" className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           {FILTERS.map((x, i) => (
             <button key={x.label} type="button" role="tab" aria-selected={f === i} onClick={() => setF(i)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${f === i ? 'bg-accent-deep text-white shadow-[0_8px_18px_-10px_rgba(36,97,140,.9)]' : 'bg-white text-ink-soft ring-1 ring-line hover:text-accent-deep'}`}>
+              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${f === i ? 'bg-accent-deep text-white shadow-[0_8px_18px_-10px_rgba(36,97,140,.9)]' : 'bg-surface text-ink-soft ring-1 ring-line hover:text-accent-deep'}`}>
               {x.label}
             </button>
           ))}
@@ -240,7 +240,7 @@ export function PortalStories() {
         <Rail label="stories">
           {stories.slice(0, 8).map((st, i) => <div key={st.id} className={item}><StoryCard story={st} index={i} onOpen={() => setOpen(st)} /></div>)}
           <div className={item}>
-            <button type="button" onClick={() => setSharing(true)} className="flex h-full min-h-[300px] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-soft-green bg-white p-6 text-center transition hover:bg-sage">
+            <button type="button" onClick={() => setSharing(true)} className="flex h-full min-h-[300px] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-soft-green bg-surface p-6 text-center transition hover:bg-sage">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-forest-deep text-white"><Plus className="h-6 w-6" /></span>
               <b className="text-base text-ink">Your story could be here</b>
               <span className="text-sm text-muted">Add your photos and a few words about your trip.</span>
@@ -260,7 +260,7 @@ export function PortalContactStrip() {
   const hello = 'Hello Mountain Planet Nepal, I would like to plan a trip.';
   return (
     <section aria-labelledby="touch-title" className={`${wrap} mt-12`}>
-      <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-[#0E3350] to-[#1F6A9A] p-6 text-white sm:p-8 md:flex-row md:items-center">
+      <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-night to-[#1F6A9A] p-6 text-white sm:p-8 md:flex-row md:items-center">
         <div>
           <h2 id="touch-title" className="text-[22px] font-bold tracking-tight sm:text-[26px]">Let’s plan your trip together</h2>
           <p className="mt-1 text-sm text-white/85">Tell us your dates and ideas. Our Kathmandu team replies with options and prices.</p>
@@ -272,7 +272,7 @@ export function PortalContactStrip() {
           <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/30 transition hover:bg-white/20">
             <Mail className="h-4 w-4" /> Email us
           </a>
-          <Link to="/plan" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-accent-deep transition hover:bg-sky">
+          <Link to="/plan" className="inline-flex items-center gap-2 rounded-xl bg-surface px-5 py-3 text-sm font-bold text-accent-deep transition hover:bg-sky">
             Plan your trip <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

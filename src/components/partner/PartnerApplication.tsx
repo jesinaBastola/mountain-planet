@@ -101,13 +101,13 @@ export default function PartnerApplication({ partner, onChange, onCancelled }: {
             <Field label="Account number"><input className={inputCls} value={val('bank_account_number')} onChange={set('bank_account_number')} maxLength={40} /></Field>
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <button type="button" onClick={() => save()} disabled={saving} className="rounded-xl bg-[#1A5FA8] px-5 py-2.5 font-bold text-white hover:bg-[#164f8d] disabled:opacity-60">{saving ? 'Saving…' : 'Save details'}</button>
+            <button type="button" onClick={() => save()} disabled={saving} className="rounded-xl bg-brand px-5 py-2.5 font-bold text-white hover:bg-brand-deep disabled:opacity-60">{saving ? 'Saving…' : 'Save details'}</button>
             {saved && <span className="text-sm font-semibold text-emerald-700">{saved}</span>}
           </div>
         </Box>
 
         <Box title="3. Documents" sub="JPG, PNG, WebP or PDF, up to 10 MB each. Only you and our review team can see them.">
-          {!docs ? <Loader2 className="h-6 w-6 animate-spin text-[#1A5FA8]" /> : (
+          {!docs ? <Loader2 className="h-6 w-6 animate-spin text-brand" /> : (
             <ul className="space-y-3">
               {(Object.keys(DOC_LABELS) as DocType[]).map((t) => (
                 <DocRow key={t} type={t} partnerId={partner.id} docs={docs.filter((d) => d.doc_type === t)} required={need.some((n) => n.types.includes(t))} onChange={loadDocs} onError={setError} />
@@ -117,7 +117,7 @@ export default function PartnerApplication({ partner, onChange, onCancelled }: {
         </Box>
       </div>
 
-      <aside className="h-fit space-y-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-line lg:sticky lg:top-24">
+      <aside className="h-fit space-y-4 rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line lg:sticky lg:top-24">
         <h2 className="text-lg font-bold text-ink">4. Send your application</h2>
         <ul className="space-y-2 text-sm">
           {[['Phone, city and address', !!(form.phone && form.city && form.address)], ['Bank details', !!(form.bank_name && form.bank_account_name && form.bank_account_number)],
@@ -126,12 +126,12 @@ export default function PartnerApplication({ partner, onChange, onCancelled }: {
           ))}
         </ul>
         <label className="flex items-start gap-2 text-sm text-ink">
-          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1A5FA8]" />
-          <span>I agree to the <Link to="/faq" className="font-semibold text-[#1A5FA8] underline">partner terms</Link>: {partner.commission_pct}% commission on confirmed bookings, and I will reply to booking requests within 2 hours.</span>
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand" />
+          <span>I agree to the <Link to="/faq" className="font-semibold text-brand underline">partner terms</Link>: {partner.commission_pct}% commission on confirmed bookings, and I will reply to booking requests within 2 hours.</span>
         </label>
         {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
-        <button type="button" onClick={send} disabled={sending} className="w-full rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] py-3 font-bold text-white disabled:opacity-60">{sending ? 'Sending…' : 'Send for review'}</button>
-        <button type="button" onClick={() => save(true)} disabled={saving} className="w-full rounded-xl py-3 font-semibold text-ink ring-1 ring-line hover:bg-[#F5F8FB] disabled:opacity-60">{saving ? 'Saving…' : 'Save and finish later'}</button>
+        <button type="button" onClick={send} disabled={sending} className="w-full rounded-xl bg-brand hover:bg-brand-deep py-3 font-bold text-white disabled:opacity-60">{sending ? 'Sending…' : 'Send for review'}</button>
+        <button type="button" onClick={() => save(true)} disabled={saving} className="w-full rounded-xl py-3 font-semibold text-ink ring-1 ring-line hover:bg-canvas disabled:opacity-60">{saving ? 'Saving…' : 'Save and finish later'}</button>
         <div className="border-t border-dashed border-line pt-4"><CancelApplication partner={partner} onDone={onCancelled} /></div>
       </aside>
     </div>
@@ -153,8 +153,8 @@ function DocRow({ type, partnerId, docs, required, onChange, onError }: { type: 
   return (
     <li className="rounded-xl border border-line p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold text-ink">{DOC_LABELS[type]} {required && <span className="ml-1 rounded bg-[#EEF6FD] px-1.5 py-0.5 text-[11px] font-bold text-[#1A5FA8]">Needed</span>}</span>
-        <label className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ring-[#1A5FA8]/40 ${busy ? 'opacity-60' : 'text-[#1A5FA8] hover:bg-[#EEF6FD]'}`}>
+        <span className="font-semibold text-ink">{DOC_LABELS[type]} {required && <span className="ml-1 rounded bg-sky px-1.5 py-0.5 text-[11px] font-bold text-brand">Needed</span>}</span>
+        <label className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ring-brand/40 ${busy ? 'opacity-60' : 'text-brand hover:bg-sky'}`}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} {busy ? 'Uploading…' : 'Upload'}
           <input type="file" className="sr-only" accept="image/jpeg,image/png,image/webp,application/pdf" multiple={type === 'property_photo' || type === 'other'} onChange={pick} disabled={busy} />
         </label>
@@ -164,7 +164,7 @@ function DocRow({ type, partnerId, docs, required, onChange, onError }: { type: 
           {docs.map((d) => (
             <li key={d.id} className="flex items-center gap-2 text-sm text-ink-soft">
               <FileText className="h-4 w-4 shrink-0" /><span className="min-w-0 flex-1 truncate">{d.file_name || 'File'}</span>
-              <button type="button" onClick={() => view(d)} aria-label="View" className="rounded p-1 hover:bg-[#EEF6FD]"><Eye className="h-4 w-4" /></button>
+              <button type="button" onClick={() => view(d)} aria-label="View" className="rounded p-1 hover:bg-sky"><Eye className="h-4 w-4" /></button>
               <button type="button" onClick={() => del(d)} aria-label="Remove" className="rounded p-1 text-red-700 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
             </li>
           ))}

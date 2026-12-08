@@ -11,17 +11,17 @@ import NotFound from './NotFound';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (s: string, n: number) => { const d = new Date(`${s}T00:00:00`); d.setDate(d.getDate() + n); return iso(d); };
-const card = 'rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6';
-const field = 'mt-1.5 h-11 w-full rounded-xl border border-line bg-white px-3 text-[15px] text-ink outline-none focus:border-[#2A86D6] focus:ring-4 focus:ring-[#2A86D6]/15';
+const card = 'rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line sm:p-6';
+const field = 'mt-1.5 h-11 w-full rounded-xl border border-line bg-surface px-3 text-[15px] text-ink outline-none focus:border-brand-bright focus:ring-4 focus:ring-brand-bright/15';
 
 function Stepper({ label, value, set, min, max }: { label: string; value: number; set: (n: number) => void; min: number; max: number }) {
   return (
     <div>
       <span className="text-[13px] font-semibold text-ink-soft">{label}</span>
       <div className="mt-1.5 flex h-11 items-center justify-between rounded-xl border border-line px-1.5">
-        <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => set(value - 1)} className="grid h-8 w-8 place-items-center rounded-lg text-[#1A5FA8] hover:bg-sky disabled:opacity-30"><Minus className="h-4 w-4" /></button>
+        <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => set(value - 1)} className="grid h-8 w-8 place-items-center rounded-lg text-brand hover:bg-sky disabled:opacity-30"><Minus className="h-4 w-4" /></button>
         <b className="text-[15px] text-ink" aria-live="polite">{value}</b>
-        <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => set(value + 1)} className="grid h-8 w-8 place-items-center rounded-lg text-[#1A5FA8] hover:bg-sky disabled:opacity-30"><Plus className="h-4 w-4" /></button>
+        <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => set(value + 1)} className="grid h-8 w-8 place-items-center rounded-lg text-brand hover:bg-sky disabled:opacity-30"><Plus className="h-4 w-4" /></button>
       </div>
     </div>
   );
@@ -38,15 +38,15 @@ export default function StayBooking() {
     return () => { alive = false; };
   }, [slug]);
 
-  if (stay === undefined) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-[#1A5FA8]" /></div>;
+  if (stay === undefined) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-brand" /></div>;
   if (stay === null) return <NotFound />;
 
   const bookable = !!stay.partner_id && rooms.length > 0;
   const images = stay.images.length ? stay.images : ['/img/hero.jpg'];
 
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
-      <div className="border-b border-line bg-white">
+    <div className="-mb-24 bg-canvas pb-24">
+      <div className="border-b border-line bg-surface">
         <div className={`${wrap} py-5`}>
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-muted">
             <Link to="/" className="hover:text-ink">Home</Link><ChevronRight className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export default function StayBooking() {
             {images.length > 1 && (
               <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto">
                 {images.map((src, i) => (
-                  <button key={src + i} type="button" onClick={() => setPhoto(i)} aria-label={`Photo ${i + 1}`} className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 ${i === photo ? 'ring-[#2A86D6]' : 'ring-transparent'}`}>
+                  <button key={src + i} type="button" onClick={() => setPhoto(i)} aria-label={`Photo ${i + 1}`} className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 ${i === photo ? 'ring-brand-bright' : 'ring-transparent'}`}>
                     <img src={stayImage(src)} alt="" className="h-full w-full object-cover" loading="lazy" />
                   </button>
                 ))}
@@ -88,8 +88,8 @@ export default function StayBooking() {
             <section className={card}>
               <h2 className="text-lg font-bold text-ink">Good to know</h2>
               <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-ink-soft">
-                {stay.check_in_time && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#2A86D6]" /> Check-in from {stay.check_in_time}</span>}
-                {stay.check_out_time && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#2A86D6]" /> Check-out by {stay.check_out_time}</span>}
+                {stay.check_in_time && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand-bright" /> Check-in from {stay.check_in_time}</span>}
+                {stay.check_out_time && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand-bright" /> Check-out by {stay.check_out_time}</span>}
               </p>
               {stay.house_rules && <p className="mt-2 whitespace-pre-line text-[14px] text-ink-soft">{stay.house_rules}</p>}
             </section>
@@ -178,7 +178,7 @@ function RoomBookingCard({ stay, rooms }: { stay: Stay; rooms: StayRoom[] }) {
         <h2 className="mt-3 text-xl font-bold text-ink">Request sent</h2>
         <p className="mt-1 text-[15px] text-ink-soft">Reference <b className="text-ink">{done.reference}</b></p>
         <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{stay.name} will accept or decline within 2 hours. Total NPR {done.total_npr.toLocaleString()} for {done.nights} {done.nights === 1 ? 'night' : 'nights'}. You will see the answer in My bookings, here and in the app.</p>
-        <Link to="/account?tab=bookings" className="mt-5 inline-block rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white">Go to My bookings</Link>
+        <Link to="/account?tab=bookings" className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">Go to My bookings</Link>
       </div>
     );
   }
@@ -206,7 +206,7 @@ function RoomBookingCard({ stay, rooms }: { stay: Stay; rooms: StayRoom[] }) {
           <div className="mt-1.5 grid grid-cols-2 gap-2">
             {[[true, 'Pay at property'], [false, 'Pay online']].map(([v, l]) => (
               <button key={String(v)} type="button" aria-pressed={payAtProperty === v} onClick={() => setPayAtProperty(v as boolean)}
-                className={`h-11 rounded-xl border text-[14px] font-semibold transition ${payAtProperty === v ? 'border-[#1A5FA8] bg-[#1A5FA8] text-white' : 'border-line text-ink hover:border-[#2A86D6]/60'}`}>{l as string}</button>
+                className={`h-11 rounded-xl border text-[14px] font-semibold transition ${payAtProperty === v ? 'border-brand bg-brand text-white' : 'border-line text-ink hover:border-brand-bright/60'}`}>{l as string}</button>
             ))}
           </div>
         </fieldset>
@@ -222,7 +222,7 @@ function RoomBookingCard({ stay, rooms }: { stay: Stay; rooms: StayRoom[] }) {
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">{error}</p>}
       <button type="button" onClick={book} disabled={busy || loading || !quote?.available}
-        className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] text-[16px] font-bold text-white disabled:opacity-60">
+        className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-deep text-[16px] font-bold text-white disabled:opacity-60">
         {busy && <Loader2 className="h-5 w-5 animate-spin" />} {user ? 'Request to book' : 'Log in to book'}
       </button>
       <p className="mt-2 text-center text-xs text-muted">You won’t be charged now. The property confirms within 2 hours.</p>
@@ -263,7 +263,7 @@ function RequestCard({ stay }: { stay: Stay }) {
         <h2 className="mt-3 text-xl font-bold text-ink">Request sent</h2>
         {ref !== 'sent' && <p className="mt-1 text-[15px] text-ink-soft">Reference <b className="text-ink">{ref}</b></p>}
         <p className="mt-3 text-[14px] text-ink-soft">Our team checks availability and sends you a price by email.{user ? ' You can follow it in My bookings.' : ''}</p>
-        {user && <Link to="/account?tab=bookings" className="mt-5 inline-block rounded-xl bg-[#1A5FA8] px-5 py-3 font-semibold text-white">Go to My bookings</Link>}
+        {user && <Link to="/account?tab=bookings" className="mt-5 inline-block rounded-xl bg-brand px-5 py-3 font-semibold text-white">Go to My bookings</Link>}
       </div>
     );
   }
@@ -284,7 +284,7 @@ function RequestCard({ stay }: { stay: Stay }) {
         <label className="block text-[13px] font-semibold text-ink-soft">Phone / WhatsApp <span className="font-normal text-muted">(optional)</span><input type="tel" value={f.phone} onChange={upd('phone')} autoComplete="tel" className={field} /></label>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">{error}</p>}
-      <button type="submit" disabled={busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#F7941D] to-[#EE6A12] text-[16px] font-bold text-white disabled:opacity-60">
+      <button type="submit" disabled={busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-deep text-[16px] font-bold text-white disabled:opacity-60">
         {busy && <Loader2 className="h-5 w-5 animate-spin" />} Send request
       </button>
       <a href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp text-[15px] font-bold text-[#073B1C]"><WhatsAppIcon className="h-4 w-4" /> Ask on WhatsApp</a>

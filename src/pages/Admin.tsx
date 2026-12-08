@@ -43,21 +43,21 @@ export default function AdminPage() {
   }, [isAdmin, tick, tab]);
 
   if (!enabled) return <Navigate to="/" replace />;
-  if (loading) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-[#1A5FA8]" /></div>;
+  if (loading) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-brand" /></div>;
   if (!user) return <Navigate to="/login?next=/admin" replace />;
   if (!isAdmin) {
     return (
       <div className={`${wrap} py-20`}>
-        <div className="mx-auto flex max-w-lg items-start gap-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-line">
+        <div className="mx-auto flex max-w-lg items-start gap-4 rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line">
           <ShieldAlert className="h-7 w-7 shrink-0 text-red-700" />
-          <div><h1 className="text-lg font-bold text-ink">Staff only</h1><p className="mt-1 text-ink-soft">This page is for the Mountain Planet team. <Link to="/account" className="font-semibold text-[#1A5FA8] underline">Go to my account</Link></p></div>
+          <div><h1 className="text-lg font-bold text-ink">Staff only</h1><p className="mt-1 text-ink-soft">This page is for the Mountain Planet team. <Link to="/account" className="font-semibold text-brand underline">Go to my account</Link></p></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="-mb-24 bg-[#F5F8FB] pb-24">
+    <div className="-mb-24 bg-canvas pb-24">
       <ExitBar label="Staff panel" account />
       <PageBand title="Staff panel" sub={`Signed in as ${user.name || user.email}`} crumbs={[{ label: 'Staff panel' }]} />
       <div className={`${wrap} mt-6 grid gap-6 lg:grid-cols-[220px_1fr]`}>
@@ -66,9 +66,9 @@ export default function AdminPage() {
             const n = count && counts ? counts[count] : 0;
             return (
               <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-4 py-3 text-left text-[15px] font-semibold transition ${tab === id ? 'bg-white text-[#1A5FA8] shadow-card ring-1 ring-line' : 'text-ink-soft hover:bg-white/70'}`}>
+                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-4 py-3 text-left text-[15px] font-semibold transition ${tab === id ? 'bg-surface text-brand shadow-card ring-1 ring-line' : 'text-ink-soft hover:bg-white/70'}`}>
                 <I className="h-[18px] w-[18px]" /> {label}
-                {n > 0 && <span className="ml-auto rounded-full bg-[#EE6A12] px-2 py-0.5 text-[11px] font-bold text-white">{n}</span>}
+                {n > 0 && <span className="ml-auto rounded-full bg-sun px-2 py-0.5 text-[11px] font-bold text-white">{n}</span>}
               </button>
             );
           })}
@@ -101,8 +101,8 @@ function Overview({ counts, go }: { counts: Counts | null; go: (t: Tab) => void 
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {cards.map((c) => (
         <li key={c.t}>
-          <button type="button" onClick={() => go(c.t)} className="flex h-full w-full flex-col rounded-2xl bg-white p-5 text-left shadow-card ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-[#2A86D6]/50">
-            <span className="text-[34px] font-bold leading-none text-ink">{counts ? counts[c.k] : <Loader2 className="h-7 w-7 animate-spin text-[#1A5FA8]" />}</span>
+          <button type="button" onClick={() => go(c.t)} className="flex h-full w-full flex-col rounded-2xl bg-surface p-5 text-left shadow-card ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-brand-bright/50">
+            <span className="text-[34px] font-bold leading-none text-ink">{counts ? counts[c.k] : <Loader2 className="h-7 w-7 animate-spin text-brand" />}</span>
             <b className="mt-2 text-ink">{c.label}</b>
             <span className="text-sm text-muted">{c.sub}</span>
           </button>

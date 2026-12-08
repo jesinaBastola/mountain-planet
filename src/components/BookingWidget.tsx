@@ -241,8 +241,8 @@ const findDestination = (text: string) => destinations.find((d) => fuzzy(text, d
 /* ------------------------------------------------------------------ component */
 
 const fieldCls = (bad: boolean) =>
-  `peer h-[52px] w-full rounded-2xl border bg-white pl-10 pr-2.5 text-[15px] font-medium lg:text-[14px] text-ink outline-none transition placeholder:font-normal placeholder:text-muted/80 focus:ring-4 ${bad ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-line hover:border-forest/40 focus:border-forest focus:ring-forest/10'}`;
-const inputCls = (bad = false) => `mt-1.5 h-12 w-full rounded-2xl border bg-white px-4 font-normal outline-none transition focus:ring-4 ${bad ? 'border-red-400 focus:ring-red-100' : 'border-line focus:border-forest focus:ring-forest/10'}`;
+  `peer h-[52px] w-full rounded-2xl border bg-surface pl-10 pr-2.5 text-[15px] font-medium lg:text-[14px] text-ink outline-none transition placeholder:font-normal placeholder:text-muted/80 focus:ring-4 ${bad ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-line hover:border-forest/40 focus:border-forest focus:ring-forest/10'}`;
+const inputCls = (bad = false) => `mt-1.5 h-12 w-full rounded-2xl border bg-surface px-4 font-normal outline-none transition focus:ring-4 ${bad ? 'border-red-400 focus:ring-red-100' : 'border-line focus:border-forest focus:ring-forest/10'}`;
 
 type Phase = 'form' | 'searching' | 'results' | 'request';
 
@@ -419,7 +419,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {results.slice(0, 6).map((r) => (
                           <li key={r.slug}>
-                            <Link to={`/tour/${r.slug}`} className="group flex items-center gap-3 rounded-2xl bg-white p-2 pr-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-card hover:ring-forest/40">
+                            <Link to={`/tour/${r.slug}`} className="group flex items-center gap-3 rounded-2xl bg-surface p-2 pr-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-card hover:ring-forest/40">
                               <img src={r.img} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" loading="lazy" />
                               <span className="min-w-0">
                                 <b className="block truncate text-sm text-ink group-hover:text-forest-deep">{r.title}</b>
@@ -431,7 +431,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                       </ul>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link to={exploreLink()} className="inline-flex items-center gap-1.5 rounded-full bg-forest-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest">{results.length > 6 ? `See all ${results.length} results` : 'Open in Explore'} <ArrowRight className="h-4 w-4" /></Link>
-                        <button type="button" onClick={() => setPhase('request')} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">Ask us to tailor it for you</button>
+                        <button type="button" onClick={() => setPhase('request')} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-5 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">Ask us to tailor it for you</button>
                       </div>
                     </>
                   ) : (
@@ -451,13 +451,13 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                     <AnimatePresence mode="wait" initial={false}>
                       {sent ? (
                         <motion.div key="sent" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-forest shadow-card"><CheckCircle2 className="h-8 w-8" /></span>
+                          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-surface text-forest shadow-card"><CheckCircle2 className="h-8 w-8" /></span>
                           <div className="flex-1">
                             <p className="font-display text-2xl text-ink">Thank you, {contact.name.trim().split(' ')[0]}! Your request is ready.</p>
                             <p className="mt-1 text-sm leading-relaxed text-ink-soft">We opened {sent === 'WhatsApp' ? 'WhatsApp' : 'your email app'} with your {t.label.toLowerCase()} details filled in. <b>Press send there</b> and our Kathmandu team will reply with options and prices. Nothing is booked until you confirm.</p>
                           </div>
                           <div className="flex flex-wrap gap-2">
-                            <a href={sent === 'WhatsApp' ? mailHref() : waHref()} target={sent === 'WhatsApp' ? undefined : '_blank'} rel="noreferrer" onClick={() => setSent(sent === 'WhatsApp' ? 'email' : 'WhatsApp')} className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">Send by {sent === 'WhatsApp' ? 'email' : 'WhatsApp'} instead</a>
+                            <a href={sent === 'WhatsApp' ? mailHref() : waHref()} target={sent === 'WhatsApp' ? undefined : '_blank'} rel="noreferrer" onClick={() => setSent(sent === 'WhatsApp' ? 'email' : 'WhatsApp')} className="rounded-full bg-surface px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">Send by {sent === 'WhatsApp' ? 'email' : 'WhatsApp'} instead</a>
                             <button type="button" onClick={() => { setSent(null); setPhase('form'); }} className="rounded-full px-4 py-2.5 text-sm font-semibold text-muted hover:text-ink">New search</button>
                           </div>
                         </motion.div>
@@ -468,11 +468,11 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                               <p className="font-display text-2xl text-ink">Send your {t.label.toLowerCase()} request</p>
                               <p className="mt-1 flex max-w-2xl items-start gap-2 text-sm text-ink-soft"><Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> We don’t show live availability or prices online. Our team checks real options and replies to you directly.</p>
                             </div>
-                            <button type="button" onClick={() => setPhase('form')} className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink-soft ring-1 ring-line hover:text-ink"><Pencil className="h-3.5 w-3.5" /> Edit search</button>
+                            <button type="button" onClick={() => setPhase('form')} className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-sm font-semibold text-ink-soft ring-1 ring-line hover:text-ink"><Pencil className="h-3.5 w-3.5" /> Edit search</button>
                           </div>
                           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Your search">
                             {summary.map(([k, val]) => (
-                              <li key={k} className="rounded-full bg-white px-3 py-1.5 text-xs text-ink-soft ring-1 ring-line"><span className="font-semibold text-ink">{k}:</span> {val}</li>
+                              <li key={k} className="rounded-full bg-surface px-3 py-1.5 text-xs text-ink-soft ring-1 ring-line"><span className="font-semibold text-ink">{k}:</span> {val}</li>
                             ))}
                           </ul>
                           <div className="mt-5 grid gap-3 md:grid-cols-[1fr_1fr_1.4fr]">
@@ -492,7 +492,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                             <a href={waHref()} onClick={guardSend('WhatsApp')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 font-semibold text-[#073B1C] transition hover:-translate-y-0.5 hover:brightness-95">
                               <WhatsAppIcon className="h-5 w-5" /> Send on WhatsApp
                             </a>
-                            <a href={mailHref()} onClick={guardSend('email')} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-ink ring-1 ring-line transition hover:-translate-y-0.5 hover:text-accent-deep">
+                            <a href={mailHref()} onClick={guardSend('email')} className="inline-flex items-center gap-2 rounded-full bg-surface px-6 py-3.5 font-semibold text-ink ring-1 ring-line transition hover:-translate-y-0.5 hover:text-accent-deep">
                               <Mail className="h-5 w-5 text-accent" /> Send by email
                             </a>
                           </div>
@@ -514,13 +514,13 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
       <section aria-label={title ?? 'Search and enquire'} className="relative z-20">
         <datalist id="mp-places">{PLACES.map((p) => <option key={p} value={p} />)}</datalist>
         <datalist id="mp-airports">{AIRPORTS.map((p) => <option key={p} value={p} />)}</datalist>
-        <div className={`relative overflow-hidden ${bare ? 'pb-8 pt-1 sm:pb-10' : bg ? 'bg-[#0E3350] pb-10 pt-14 sm:pb-12 sm:pt-20' : 'bg-gradient-to-r from-[#1A5FA8] via-[#2A7FCC] to-[#45AFE6] pb-6 pt-4 sm:pb-7 sm:pt-5'}`}>
+        <div className={`relative overflow-hidden ${bare ? 'pb-8 pt-1 sm:pb-10' : bg ? 'bg-night pb-10 pt-14 sm:pb-12 sm:pt-20' : 'bg-gradient-to-r from-brand via-brand-bright to-accent pb-6 pt-4 sm:pb-7 sm:pt-5'}`}>
           {bg && (
             <>
               <img src={bg} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
               {/* blue tint keeps the portal look and the white text readable */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F4C8A]/85 via-[#1A5FA8]/55 to-[#2A86D6]/25" aria-hidden />
-              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0E3350]/60 to-transparent" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-r from-night/85 via-brand/55 to-brand-bright/25" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/60 to-transparent" aria-hidden />
             </>
           )}
           <div className="relative mx-auto w-full max-w-[1220px] px-3 sm:px-6">
@@ -531,7 +531,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                     {([['oneway', 'One Way'], ['round', 'Round Trip']] as const).map(([id, label]) => (
                       <button key={id} type="button" role="radio" aria-checked={trip === id}
                         onClick={() => { setTrip(id); if (id === 'oneway') set('Return', ''); }}
-                        className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${trip === id ? 'bg-white text-[#1A5FA8] shadow-sm' : 'text-white/90 hover:bg-white/15'}`}>
+                        className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${trip === id ? 'bg-surface text-brand shadow-sm' : 'text-white/90 hover:bg-white/15'}`}>
                         {label}
                       </button>
                     ))}
@@ -542,7 +542,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
 
             {/* one white search bar: segments split by thin lines, big bold values, orange button on the end */}
             <form id="booking-panel" role="search" aria-label={title ?? t.label} noValidate onSubmit={submit}
-              className={`flex flex-col overflow-hidden rounded-xl bg-white ${bg || heading || tab === 'flights' ? 'mt-3.5' : 'mt-1'} shadow-[0_14px_34px_-12px_rgba(10,40,80,.55)] lg:flex-row`}>
+              className={`flex flex-col overflow-hidden rounded-xl bg-surface ${bg || heading || tab === 'flights' ? 'mt-3.5' : 'mt-1'} shadow-[0_14px_34px_-12px_rgba(10,40,80,.55)] lg:flex-row`}>
               <div className="grid flex-1 grid-cols-2 lg:flex lg:divide-x lg:divide-line">
                 {shownFields.map((f, i) => {
                   const err = errors[f.key];
@@ -583,7 +583,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                       <p id={`${id}-sub`} className={`mt-0.5 truncate text-[12px] ${err ? 'font-semibold text-red-700' : 'text-muted'}`}>{err ?? subLine(tab, f, val)}</p>
                       {tab === 'flights' && f.key === 'From' && (
                         <button type="button" onClick={swapFlight} aria-label="Swap departure and arrival"
-                          className="absolute bottom-0 right-5 z-10 grid h-8 w-8 translate-y-1/2 place-items-center rounded-full bg-white text-accent-deep shadow-card ring-1 ring-line transition hover:text-accent lg:bottom-auto lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-1/2">
+                          className="absolute bottom-0 right-5 z-10 grid h-8 w-8 translate-y-1/2 place-items-center rounded-full bg-surface text-accent-deep shadow-card ring-1 ring-line transition hover:text-accent lg:bottom-auto lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-1/2">
                           <ArrowLeftRight className="h-3.5 w-3.5 rotate-90 lg:rotate-0" />
                         </button>
                       )}
@@ -592,7 +592,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                 })}
               </div>
               <button type="submit" disabled={phase === 'searching'}
-                className="flex h-14 shrink-0 items-center justify-center gap-2 bg-gradient-to-b from-[#F7941D] to-[#EE6A12] px-8 text-[20px] font-bold uppercase tracking-wide text-white transition hover:brightness-105 active:brightness-95 disabled:opacity-80 lg:h-auto lg:w-[170px] lg:px-4">
+                className="flex h-14 shrink-0 items-center justify-center gap-2 bg-brand hover:bg-brand-deep px-8 text-[20px] font-bold uppercase tracking-wide text-white transition hover:brightness-105 active:brightness-95 disabled:opacity-80 lg:h-auto lg:w-[170px] lg:px-4">
                 {phase === 'searching' ? <Loader2 className="h-5 w-5 animate-spin" /> : null} {phase === 'searching' ? 'Searching' : 'Search'}
               </button>
             </form>
@@ -606,9 +606,9 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                     const on = isPicked(p);
                     return (
                       <button key={p.title} type="button" aria-pressed={on} onClick={() => { setValues((s) => ({ ...s, ...Object.fromEntries(Object.entries(p.set).map(([k, val]) => [`${tab}:${k}`, val])) })); setErrors({}); }}
-                        className={`flex shrink-0 items-start gap-2 rounded-lg border px-3 py-2 text-left transition ${on ? 'border-white bg-white text-[#1A5FA8]' : 'border-white/45 bg-white/10 text-white hover:bg-white/20'}`}>
-                        <span className={`mt-1 grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border ${on ? 'border-[#1A5FA8]' : 'border-white/80'}`}>{on && <span className="h-1.5 w-1.5 rounded-full bg-[#1A5FA8]" />}</span>
-                        <span><b className="block text-[14px] font-semibold leading-tight">{p.title}</b><span className={`block text-[12px] ${on ? 'text-[#1A5FA8]/80' : 'text-white/80'}`}>{p.sub}</span></span>
+                        className={`flex shrink-0 items-start gap-2 rounded-lg border px-3 py-2 text-left transition ${on ? 'border-white bg-surface text-brand' : 'border-white/45 bg-white/10 text-white hover:bg-white/20'}`}>
+                        <span className={`mt-1 grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border ${on ? 'border-brand' : 'border-white/80'}`}>{on && <span className="h-1.5 w-1.5 rounded-full bg-brand" />}</span>
+                        <span><b className="block text-[14px] font-semibold leading-tight">{p.title}</b><span className={`block text-[12px] ${on ? 'text-brand/80' : 'text-white/80'}`}>{p.sub}</span></span>
                       </button>
                     );
                   })}
@@ -623,7 +623,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
 
         {(phase !== 'form' || errorList.length > 0) && (
           <div className="mx-auto mt-4 w-full max-w-[1220px] px-3 sm:px-6">
-            <div className="rounded-2xl bg-white px-4 pb-4 shadow-card ring-1 ring-line sm:px-6 sm:pb-6 [&>*:first-child]:pt-0">{panels}</div>
+            <div className="rounded-2xl bg-surface px-4 pb-4 shadow-card ring-1 ring-line sm:px-6 sm:pb-6 [&>*:first-child]:pt-0">{panels}</div>
           </div>
         )}
       </section>
@@ -634,7 +634,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
     <section aria-label={title ?? 'Search and enquire'} className={`relative z-20 mx-auto max-w-[1220px] px-3 sm:px-6 ${overlap ? '-mt-24 sm:-mt-32' : portal ? 'mt-6' : 'mt-10'}`}>
       <datalist id="mp-places">{PLACES.map((p) => <option key={p} value={p} />)}</datalist>
       <datalist id="mp-airports">{AIRPORTS.map((p) => <option key={p} value={p} />)}</datalist>
-      <motion.div initial={portal ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }} className={`overflow-hidden bg-white shadow-float ring-1 ring-line ${portal ? 'rounded-2xl' : 'rounded-[30px]'}`}>
+      <motion.div initial={portal ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }} className={`overflow-hidden bg-surface shadow-float ring-1 ring-line ${portal ? 'rounded-2xl' : 'rounded-[30px]'}`}>
         {/* tabs */}
         <div role="tablist" aria-label="What would you like to plan?" className={portal ? 'no-scrollbar flex gap-1 overflow-x-auto border-b border-line px-2 sm:px-4' : 'no-scrollbar flex gap-1 overflow-x-auto border-b border-line bg-canvas/70 px-2 pt-2 sm:grid sm:grid-cols-6 sm:gap-0 sm:px-3 sm:pt-3'}>
           {TABS.map(({ id, label, short, icon: Icon }) => {
@@ -649,8 +649,8 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                 </button>
               ) : (
               <button key={id} type="button" role="tab" id={`tab-${id}`} aria-selected={on} aria-controls="booking-panel" onClick={() => switchTab(id)}
-                className={`relative flex shrink-0 items-center gap-2 rounded-t-2xl px-4 py-3 text-sm font-semibold transition sm:flex-col sm:gap-1.5 sm:px-2 sm:py-3.5 ${on ? 'bg-white text-forest-deep' : 'text-ink-soft hover:bg-white/60 hover:text-ink'}`}>
-                <span className={`grid h-9 w-9 place-items-center rounded-xl transition ${on ? 'bg-forest-deep text-white shadow-[0_8px_18px_-8px_rgba(44,107,72,.8)]' : 'bg-white text-forest ring-1 ring-line'}`}><Icon className="h-[18px] w-[18px]" /></span>
+                className={`relative flex shrink-0 items-center gap-2 rounded-t-2xl px-4 py-3 text-sm font-semibold transition sm:flex-col sm:gap-1.5 sm:px-2 sm:py-3.5 ${on ? 'bg-surface text-forest-deep' : 'text-ink-soft hover:bg-white/60 hover:text-ink'}`}>
+                <span className={`grid h-9 w-9 place-items-center rounded-xl transition ${on ? 'bg-forest-deep text-white shadow-[0_8px_18px_-8px_rgba(44,107,72,.8)]' : 'bg-surface text-forest ring-1 ring-line'}`}><Icon className="h-[18px] w-[18px]" /></span>
                 <span className="whitespace-nowrap"><span className="lg:hidden">{short}</span><span className="hidden lg:inline">{label}</span></span>
                 {on && <motion.span layoutId="tab-line" className="absolute inset-x-6 bottom-0 h-[3px] rounded-full bg-forest" />}
               </button>
@@ -692,7 +692,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
                     )}
                   </div>
                   {tab === 'flights' && f.key === 'From' && (
-                    <button type="button" onClick={swapFlight} aria-label="Swap departure and arrival" className="absolute -bottom-[18px] right-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white text-forest-deep shadow-card ring-1 ring-line transition hover:rotate-180 hover:text-forest lg:-right-[22px] lg:bottom-[8px] lg:rotate-0">
+                    <button type="button" onClick={swapFlight} aria-label="Swap departure and arrival" className="absolute -bottom-[18px] right-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface text-forest-deep shadow-card ring-1 ring-line transition hover:rotate-180 hover:text-forest lg:-right-[22px] lg:bottom-[8px] lg:rotate-0">
                       <ArrowLeftRight className="h-4 w-4 rotate-90 lg:rotate-0" />
                     </button>
                   )}
@@ -733,7 +733,7 @@ export default function BookingWidget({ initial = 'packages', overlap = true, pr
 
 /** Shows what the website actually publishes for an enquiry-only search (no invented availability). */
 function RelatedOnSite({ tab, v }: { tab: ServiceId; v: (k: string) => string }) {
-  const chip = 'group flex min-w-0 items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-card hover:ring-forest/40';
+  const chip = 'group flex min-w-0 items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-card hover:ring-forest/40';
   let heading = '';
   let items: React.ReactNode[] = [];
 
@@ -743,8 +743,8 @@ function RelatedOnSite({ tab, v }: { tab: ServiceId; v: (k: string) => string })
     const nearby = routes.length ? routes : FLIGHT_ROUTES.filter((r) => fuzzy(to, r.to) || fuzzy(to, r.from)).slice(0, 2);
     heading = routes.length ? 'About this route' : nearby.length ? 'Common routes to this destination' : '';
     items = nearby.map((r) => (
-      <div key={r.from + r.to} className="flex min-w-0 items-start gap-3 rounded-2xl bg-white p-3 ring-1 ring-line">
-        <span className="rounded-lg bg-ink px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-white">{r.fromCode}–{r.toCode}</span>
+      <div key={r.from + r.to} className="flex min-w-0 items-start gap-3 rounded-2xl bg-surface p-3 ring-1 ring-line">
+        <span className="rounded-lg bg-night px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-white">{r.fromCode}–{r.toCode}</span>
         <span className="min-w-0 text-xs leading-relaxed text-ink-soft"><b className="block text-sm text-ink">{r.from} → {r.to}</b>{r.note}</span>
       </div>
     ));
@@ -773,7 +773,7 @@ function RelatedOnSite({ tab, v }: { tab: ServiceId; v: (k: string) => string })
     veh.forEach((x) => items.push(<Link key={x.id} to="/car-rentals" className={chip}><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sky text-sky-deep"><Car className="h-5 w-5" /></span><span className="min-w-0 text-sm"><b className="block truncate text-ink group-hover:text-forest-deep">{x.title}</b><span className="line-clamp-1 text-xs text-muted">Best for: {x.bestFor}</span></span></Link>));
     const p = v('Pickup location'), dr = v('Drop-off location');
     ROAD_ROUTES.filter((r) => (fuzzy(p, r.from) || fuzzy(p, r.to)) && (!dr || fuzzy(dr, r.to) || fuzzy(dr, r.from))).slice(0, 3 - veh.length).forEach((r) => items.push(
-      <div key={r.from + r.to} className="flex min-w-0 items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-line"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sage text-forest-deep"><Route className="h-5 w-5" /></span><span className="min-w-0 text-sm"><b className="block truncate text-ink">{r.from} → {r.to}</b><span className="line-clamp-1 text-xs text-muted">{r.good}</span></span></div>,
+      <div key={r.from + r.to} className="flex min-w-0 items-center gap-3 rounded-2xl bg-surface p-3 ring-1 ring-line"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sage text-forest-deep"><Route className="h-5 w-5" /></span><span className="min-w-0 text-sm"><b className="block truncate text-ink">{r.from} → {r.to}</b><span className="line-clamp-1 text-xs text-muted">{r.good}</span></span></div>,
     ));
   }
   if (tab === 'packages' || tab === 'tours') return null;

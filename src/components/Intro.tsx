@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useT } from '../i18n';
 
 /** Places of Nepal that orbit as little "planets" before everything merges. */
 const places = [
@@ -43,13 +44,8 @@ const DONE_MS = 10200;
 const entryAngles = [200, 290, 30, 110, 335, 160, 245, 70, 5];
 const entryDelays = [0, 0.35, 0.7, 0.15, 0.5, 0.9, 0.25, 0.6, 1.0];
 
-const SEEN_KEY = 'mp-intro-seen';
-/** The intro plays only on a visitor's first visit; after that, loads and refreshes go straight to the page. */
 export function introSeen() {
-  try { return localStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
-}
-function markIntroSeen() {
-  try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* storage off: intro may play again */ }
+  return false; // the intro plays every time the page is loaded or refreshed (original behaviour)
 }
 
 // deterministic "random" so things don't jump between renders
@@ -85,8 +81,9 @@ function World({ size, ring, c }: { size: number; ring?: boolean; c: string[] })
 }
 
 export default function Intro({ ready, setReady }: { ready: boolean; setReady: (v: boolean) => void }) {
+  const tr = useT();
   const calm = useReducedMotion();
-  const finish = () => { markIntroSeen(); setReady(true); };
+  const finish = () => setReady(true);
 
   useEffect(() => {
     if (ready) return;
@@ -182,7 +179,7 @@ export default function Intro({ ready, setReady }: { ready: boolean; setReady: (
                 {/* orbit ring */}
                 <motion.div
                   aria-hidden="true"
-                  className="absolute rounded-[50%] border border-gold/30 shadow-[0_0_40px_rgba(232,162,74,.15)]"
+                  className="absolute rounded-[50%] border border-[#E8A24A]/30 shadow-[0_0_40px_rgba(232,162,74,.15)]"
                   style={{ width: orbitR * 2, height: orbitR * 2 * 0.82, left: -orbitR, top: -orbitR * 0.82 }}
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: [0, 1, 1, 0], scale: [0.6, 1, 1, 0.2] }}
@@ -228,11 +225,11 @@ export default function Intro({ ready, setReady }: { ready: boolean; setReady: (
                     <img
                       src={p.img}
                       alt=""
-                      className="h-full w-full rounded-full object-cover shadow-[inset_-10px_-10px_20px_rgba(0,0,0,.6),0_0_24px_rgba(232,162,74,.55)] ring-2 ring-gold/70"
+                      className="h-full w-full rounded-full object-cover shadow-[inset_-10px_-10px_20px_rgba(0,0,0,.6),0_0_24px_rgba(232,162,74,.55)] ring-2 ring-[#E8A24A]/70"
                     />
                     <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_28%,rgba(255,255,255,.45),transparent_45%),radial-gradient(circle_at_70%_75%,rgba(0,0,0,.55),transparent_60%)]" />
                     <motion.span
-                      className="absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-gold sm:text-xs"
+                      className="absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.22em] text-[#E8A24A] sm:text-xs"
                       animate={{ opacity: [0, 1, 1, 0] }}
                       transition={{ duration: paths[i].duration, delay: paths[i].delay, times: paths[i].labelTimes }}
                     >
@@ -262,7 +259,7 @@ export default function Intro({ ready, setReady }: { ready: boolean; setReady: (
                 />
                 <motion.div
                   aria-hidden="true"
-                  className="absolute rounded-full border-2 border-gold/70"
+                  className="absolute rounded-full border-2 border-[#E8A24A]/70"
                   style={{ width: minSide * 0.5, height: minSide * 0.5, left: -minSide * 0.25, top: -minSide * 0.25 }}
                   initial={{ scale: 0.2, opacity: 0 }}
                   animate={{ scale: [0.2, 2.6], opacity: [0.9, 0] }}
@@ -327,9 +324,9 @@ export default function Intro({ ready, setReady }: { ready: boolean; setReady: (
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: calm ? 0.5 : WELCOME, duration: 0.7 }}
-              className="mt-4 text-xl font-semibold text-gold sm:text-3xl"
+              className="mt-4 text-xl font-semibold text-[#E8A24A] sm:text-3xl"
             >
-              Welcome to Mountain Planet
+              {tr('intro.welcome')}
             </motion.p>
             <motion.div
               initial={{ width: 0 }}
@@ -339,8 +336,8 @@ export default function Intro({ ready, setReady }: { ready: boolean; setReady: (
             />
           </div>
 
-          <button onClick={finish} className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/20 px-5 py-2 text-sm text-white/70 backdrop-blur transition hover:border-gold hover:text-white">
-            Skip intro
+          <button onClick={finish} className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/20 px-5 py-2 text-sm text-white/70 backdrop-blur transition hover:border-[#E8A24A] hover:text-white">
+            {tr('intro.skip')}
           </button>
         </motion.div>
       )}

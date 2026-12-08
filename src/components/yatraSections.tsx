@@ -85,7 +85,7 @@ interface CardData { key: string; title: string; duration: string; image: React.
 
 function PackageCard({ c }: { c: CardData }) {
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_8px_26px_-14px_rgba(0,0,0,.35)] ring-1 ring-black/5 ${cardW}`}>
+    <article className={`group flex flex-col overflow-hidden rounded-xl bg-surface shadow-[0_8px_26px_-14px_rgba(0,0,0,.35)] ring-1 ring-black/5 ${cardW}`}>
       <div className="relative">
         {c.image}
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 px-2 py-1 text-[12.5px] font-medium text-white"><Clock className="h-3.5 w-3.5 text-[#F4D35E]" /> {c.duration}</span>
@@ -213,13 +213,13 @@ export function TalkToExpert({ expertImg = '/img/expert.png' }: { expertImg?: st
           <h2 id="expert-title" className="text-[30px] font-bold tracking-tight text-[#2B2240] sm:text-[36px]">Talk to Our Expert</h2>
           <p className="mt-1 text-[16px] text-ink-soft">Our travel experts are just one call away.</p>
           {done ? (
-            <p role="status" className="mx-auto mt-7 flex max-w-md items-start gap-2 rounded-xl bg-white px-4 py-3 text-left text-[15px] text-ink shadow-sm">
+            <p role="status" className="mx-auto mt-7 flex max-w-md items-start gap-2 rounded-xl bg-surface px-4 py-3 text-left text-[15px] text-ink shadow-sm">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-forest" /> Thank you! Our expert will call you shortly. You can also send the WhatsApp message that just opened.
             </p>
           ) : (
             <form onSubmit={submit} noValidate className="mx-auto mt-6 max-w-md">
               <label htmlFor="expert-phone" className="block text-[15px] font-bold text-[#2B2240]">Enter Your Mobile Number</label>
-              <div className={`mt-2.5 flex items-center overflow-hidden rounded-md border bg-white shadow-sm ${err ? 'border-red-500' : 'border-[#9A9AA5]'}`}>
+              <div className={`mt-2.5 flex items-center overflow-hidden rounded-md border bg-surface shadow-sm ${err ? 'border-red-500' : 'border-[#9A9AA5]'}`}>
                 <label className="relative flex shrink-0 items-center gap-1 pl-3 pr-1 text-[20px]">
                   <span aria-hidden>{flag}</span>
                   <select aria-label="Country code" value={code} onChange={(e) => setCode(e.target.value)} className="w-[84px] cursor-pointer appearance-none truncate border-0 bg-transparent !pr-5 text-[15px] text-ink outline-none [background-position:right_0_center] sm:w-[120px]">

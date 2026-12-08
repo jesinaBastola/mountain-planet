@@ -209,10 +209,10 @@ export function livePromotions(today = new Date()) {
 
 /** Background + accent classes for each soft colour. */
 export const TONES: Record<Service['tone'], { bg: string; accent: string; chip: string }> = {
-  sky: { bg: 'bg-sky', accent: 'text-sky-deep', chip: 'bg-white text-sky-deep' },
-  cream: { bg: 'bg-cream', accent: 'text-gold-deep', chip: 'bg-white text-gold-deep' },
-  sage: { bg: 'bg-sage', accent: 'text-forest-deep', chip: 'bg-white text-forest-deep' },
-  peach: { bg: 'bg-peach', accent: 'text-peach-deep', chip: 'bg-white text-peach-deep' },
-  lavender: { bg: 'bg-lavender', accent: 'text-lavender-deep', chip: 'bg-white text-lavender-deep' },
-  white: { bg: 'bg-white ring-1 ring-line', accent: 'text-forest-deep', chip: 'bg-sage text-forest-deep' },
+  sky: { bg: 'bg-sky', accent: 'text-sky-deep', chip: 'bg-surface text-sky-deep' },
+  cream: { bg: 'bg-cream', accent: 'text-gold-deep', chip: 'bg-surface text-gold-deep' },
+  sage: { bg: 'bg-sage', accent: 'text-forest-deep', chip: 'bg-surface text-forest-deep' },
+  peach: { bg: 'bg-peach', accent: 'text-peach-deep', chip: 'bg-surface text-peach-deep' },
+  lavender: { bg: 'bg-lavender', accent: 'text-lavender-deep', chip: 'bg-surface text-lavender-deep' },
+  white: { bg: 'bg-surface ring-1 ring-line', accent: 'text-forest-deep', chip: 'bg-sage text-forest-deep' },
 };

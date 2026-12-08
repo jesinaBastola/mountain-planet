@@ -15,20 +15,20 @@ const STEPS = [
 
 export function Journey() {
   return (
-    <section aria-labelledby="journey-title" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+    <section aria-labelledby="journey-title" className="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line sm:p-8">
       <h2 id="journey-title" className="text-[22px] font-bold text-ink sm:text-[26px]">How it works</h2>
       <p className="mt-1 text-ink-soft">Six simple steps from sign-up to your first booking.</p>
       <ol className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {STEPS.map(({ I, h, p, time }, i) => (
           <li key={h} className="relative flex gap-4 rounded-xl border border-line p-5">
-            <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#2A86D6] to-[#1A5FA8] text-white">
+            <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-bright to-brand text-white">
               <I className="h-5 w-5" />
-              <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-[#EE6A12] text-[12px] font-bold text-white ring-2 ring-white">{i + 1}</span>
+              <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-sun text-[12px] font-bold text-white ring-2 ring-white">{i + 1}</span>
             </span>
             <span>
               <b className="block text-ink">{h}</b>
               <span className="mt-1 block text-[14px] text-ink-soft">{p}</span>
-              <span className="mt-2 inline-block rounded-md bg-[#EEF6FD] px-2 py-0.5 text-[12px] font-semibold text-[#1A5FA8]">{time}</span>
+              <span className="mt-2 inline-block rounded-md bg-sky px-2 py-0.5 text-[12px] font-semibold text-brand">{time}</span>
             </span>
           </li>
         ))}
@@ -55,13 +55,13 @@ export function Checklist({ initial = 'hotel' }: { initial?: PartnerKind }) {
   const docs = requiredDocs(kind);
   const lists = kind === 'hotel' || kind === 'homestay';
   return (
-    <section aria-labelledby="check-title" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+    <section aria-labelledby="check-title" className="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line sm:p-8">
       <h2 id="check-title" className="text-[22px] font-bold text-ink sm:text-[26px]">Your checklist</h2>
       <p className="mt-1 text-ink-soft">Keep these ready before you start. Pick your type of business:</p>
       <div className="mt-4 flex flex-wrap gap-2" role="tablist">
         {KIND_TABS.map(({ id, label, I }) => (
           <button key={id} type="button" role="tab" aria-selected={kind === id} onClick={() => setKind(id)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${kind === id ? 'bg-[#1A5FA8] text-white ring-[#1A5FA8]' : 'bg-white text-ink ring-line hover:ring-[#2A86D6]/50'}`}>
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${kind === id ? 'bg-brand text-white ring-brand' : 'bg-surface text-ink ring-line hover:ring-brand-bright/50'}`}>
             <I className="h-4 w-4" /> {label}
           </button>
         ))}
@@ -73,15 +73,15 @@ export function Checklist({ initial = 'hotel' }: { initial?: PartnerKind }) {
         <List I={Landmark} title="For your payments" items={BANK} />
         {lists && <List I={ImageIcon} title="For your listing" sub="After you are approved" items={LISTING} />}
       </div>
-      {!lists && <p className="mt-4 rounded-xl bg-[#F5FAFF] p-4 text-sm text-ink-soft ring-1 ring-[#2A86D6]/20">Transport and trekking partners do not need a listing page: once approved, our team sends you bookings directly.</p>}
+      {!lists && <p className="mt-4 rounded-xl bg-canvas p-4 text-sm text-ink-soft ring-1 ring-brand-bright/20">Transport and trekking partners do not need a listing page: once approved, our team sends you bookings directly.</p>}
     </section>
   );
 }
 
 function List({ I, title, sub, items }: { I: typeof FileText; title: string; sub?: string; items: string[] }) {
   return (
-    <div className="rounded-xl bg-[#F8FAFC] p-5 ring-1 ring-line">
-      <I className="h-6 w-6 text-[#2A86D6]" />
+    <div className="rounded-xl bg-canvas p-5 ring-1 ring-line">
+      <I className="h-6 w-6 text-brand-bright" />
       <h3 className="mt-2 font-bold text-ink">{title}</h3>
       {sub && <p className="text-[13px] text-muted">{sub}</p>}
       <ul className="mt-3 space-y-2">
@@ -105,7 +105,7 @@ const FAQ = [
 export function PartnerFaq() {
   const [open, setOpen] = useState(0);
   return (
-    <section aria-labelledby="pfaq-title" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+    <section aria-labelledby="pfaq-title" className="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line sm:p-8">
       <h2 id="pfaq-title" className="text-[22px] font-bold text-ink sm:text-[26px]">Questions partners ask</h2>
       <ul className="mt-4 divide-y divide-line">
         {FAQ.map(([q, a], i) => (
@@ -128,15 +128,15 @@ const PROGRESS = ['Account', 'Application', 'Review', 'Listing', 'Live'];
 /** Compact progress bar for logged-in partners. `at` is the index of the current step. */
 export function Progress({ at }: { at: number }) {
   return (
-    <ol className="mb-6 flex items-center gap-1 rounded-2xl bg-white p-4 shadow-card ring-1 ring-line" aria-label="Your progress">
+    <ol className="mb-6 flex items-center gap-1 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-line" aria-label="Your progress">
       {PROGRESS.map((label, i) => {
         const done = i < at, now = i === at;
         return (
           <li key={label} className={`flex items-center gap-2 ${now ? "flex-none md:min-w-0 md:flex-1" : "min-w-0 flex-1"}`} aria-current={now ? 'step' : undefined}>
-            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${done ? 'bg-emerald-600 text-white' : now ? 'bg-[#1A5FA8] text-white ring-4 ring-[#2A86D6]/20' : 'bg-slate-100 text-muted'}`}>
+            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${done ? 'bg-emerald-600 text-white' : now ? 'bg-brand text-white ring-4 ring-brand-bright/20' : 'bg-slate-100 text-muted'}`}>
               {done ? <Check className="h-4 w-4" /> : i + 1}
             </span>
-            <span className={`whitespace-nowrap text-sm font-semibold ${now ? 'text-[#1A5FA8]' : done ? 'hidden text-ink md:inline' : 'hidden text-muted md:inline'}`}>{label}</span>
+            <span className={`whitespace-nowrap text-sm font-semibold ${now ? 'text-brand' : done ? 'hidden text-ink md:inline' : 'hidden text-muted md:inline'}`}>{label}</span>
             {i < PROGRESS.length - 1 && <span className={`mx-1 h-0.5 w-4 min-w-4 flex-1 rounded ${done ? 'bg-emerald-500' : 'bg-line'}`} />}
           </li>
         );

@@ -1,41 +1,48 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { wrap } from '../lib/portal';
+import { useT } from '../i18n';
 
 /**
- * Page header for the service pages, travel-portal style: breadcrumb, bold title and a short line of text
- * on a blue band. With `bg` a photo sits behind the band (blue-tinted), and `search` places the search bar
- * inside the same band so the photo runs behind both.
- * `tone`, `img`, `imgAlt` and `media` are accepted for compatibility with older pages but not shown.
+ * Page header for the service pages: breadcrumb, serif title and a short line of text.
+ * With `bg` a photograph fills the band (softly darkened so the text stays readable), and `search`
+ * places the search panel inside the same band. Without `bg` it is a calm light band.
+ * `title` and `accent` are shown as one sentence. `tone`, `img`, `imgAlt` and `media` are accepted
+ * for compatibility with older pages but not shown.
  */
-export default function PageHeader({ eyebrow, title, accent, text, children, crumbs, bg, search }: { eyebrow: string; title: string; accent: string; text: string; tone?: string; img?: string; imgAlt?: string; children?: ReactNode; crumbs?: { label: string; to?: string }[]; media?: ReactNode; bg?: string; search?: ReactNode }) {
+export default function PageHeader({ eyebrow, title, accent, text, children, crumbs, bg, search }: { eyebrow: string; title: string; accent?: string; text: string; tone?: string; img?: string; imgAlt?: string; children?: ReactNode; crumbs?: { label: string; to?: string }[]; media?: ReactNode; bg?: string; search?: ReactNode }) {
+  const t = useT();
+  const onPhoto = Boolean(bg);
   return (
-    <section className={`relative overflow-hidden text-white ${bg ? 'bg-[#0E3350]' : 'bg-gradient-to-r from-[#1A5FA8] via-[#2A7FCC] to-[#45AFE6]'}`}>
+    <section className={`relative overflow-hidden ${onPhoto ? 'bg-night text-white' : 'topo border-b border-line bg-canvas text-ink'}`}>
       {bg && (
         <>
-          <img src={bg} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F4C8A]/90 via-[#1A5FA8]/60 to-[#2A86D6]/30" aria-hidden />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0E3350]/60 to-transparent" aria-hidden />
+          <motion.img src={bg} alt="" fetchPriority="high" data-keep initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease: [0.2, 0.7, 0.2, 1] }} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#060D13]/85 via-[#060D13]/50 to-[#060D13]/15 rtl:bg-gradient-to-l" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#060D13]/70 to-transparent" aria-hidden />
         </>
       )}
-      <div className={`relative ${wrap} ${search ? 'pb-4' : 'pb-5'} ${bg ? 'pt-10 sm:pt-14' : 'pt-6 sm:pt-7'}`}>
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-white/80">
-          <Link to="/" className="hover:text-white">Home</Link>
+      <div className={`relative ${wrap} ${search ? 'pb-6' : 'pb-12 sm:pb-16'} ${onPhoto ? 'pt-14 sm:pt-20' : 'pt-10 sm:pt-14'}`}>
+        <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1.5 text-[13px] ${onPhoto ? 'text-white/70' : 'text-muted'}`}>
+          <Link to="/" className={onPhoto ? 'hover:text-white' : 'hover:text-ink'}>{t('nav.home')}</Link>
           {(crumbs ?? [{ label: eyebrow }]).map((c) => (
-            <span key={c.label} className="inline-flex items-center gap-1">
-              <ChevronRight className="h-3.5 w-3.5" />
-              {c.to ? <Link to={c.to} className="hover:text-white">{c.label}</Link> : <span aria-current="page" className="font-semibold text-white">{c.label}</span>}
+            <span key={c.label} className="inline-flex items-center gap-1.5">
+              <ChevronRight className="h-3.5 w-3.5 opacity-60 rtl:rotate-180" />
+              {c.to ? <Link to={c.to} className="hover:underline">{c.label}</Link> : <span aria-current="page" className={`font-semibold ${onPhoto ? 'text-white' : 'text-ink-soft'}`}>{c.label}</span>}
             </span>
           ))}
         </nav>
-        <h1 className={`mt-2 max-w-3xl font-bold leading-tight tracking-tight ${bg ? 'text-[28px] drop-shadow-[0_2px_10px_rgba(0,0,0,.35)] sm:text-[38px]' : 'text-[26px] sm:text-[32px]'}`}>
-          {title} <span className="text-white/80">{accent}</span>
-        </h1>
-        <p className="mt-1.5 max-w-3xl text-[14.5px] leading-relaxed text-white/90">{text}</p>
+        <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
+          className={`mt-4 max-w-3xl font-display text-[34px] leading-[1.08] sm:text-[52px] ${onPhoto ? 'text-white drop-shadow-[0_2px_18px_rgba(0,0,0,.35)]' : 'text-ink'}`}>
+          {accent ? `${title} ${accent}` : title}
+        </motion.h1>
+        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
+          className={`mt-4 max-w-2xl text-[16px] leading-relaxed sm:text-[17px] ${onPhoto ? 'text-white/85' : 'text-muted'}`}>{text}</motion.p>
         {children}
       </div>
-      {search && <div className="relative">{search}</div>}
+      {search && <div className="relative pb-4">{search}</div>}
     </section>
   );
 }

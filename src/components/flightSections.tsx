@@ -11,7 +11,7 @@ import { tours } from '../data/tours';
 import { Rail, TourCard } from './portal';
 import { wrap, railItem, CITY_IMG } from '../lib/portal';
 
-const BLUE = 'text-[#1A5FA8]';
+const BLUE = 'text-brand';
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 const flightLink = (from: string, to: string) => `/flights?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
 
@@ -28,7 +28,7 @@ function CityThumb({ city }: { city: string }) {
   const img = CITY_IMG[city];
   return img
     ? <img src={img} alt="" loading="lazy" className="h-[70px] w-[75px] shrink-0 rounded-lg object-cover" />
-    : <span className="grid h-[70px] w-[75px] shrink-0 place-items-center rounded-lg bg-sky text-[#1A5FA8]"><Plane className="h-7 w-7" /></span>;
+    : <span className="grid h-[70px] w-[75px] shrink-0 place-items-center rounded-lg bg-sky text-brand"><Plane className="h-7 w-7" /></span>;
 }
 
 /* ------------------------------------------------------------------ trips that include flights (offers row) */
@@ -68,7 +68,7 @@ export function DomesticRoutesByCity() {
               <p className="text-[14px] leading-snug text-ink-soft">
                 To:{' '}
                 {[...to].map((d, i) => (
-                  <span key={d}>{i > 0 && ', '}<Link to={flightLink(city, d)} onClick={toTop} className="hover:text-[#1A5FA8] hover:underline">{d}</Link></span>
+                  <span key={d}>{i > 0 && ', '}<Link to={flightLink(city, d)} onClick={toTop} className="hover:text-brand hover:underline">{d}</Link></span>
                 ))}
               </p>
             </div>
@@ -89,9 +89,9 @@ export function InternationalRoutes() {
         {INTERNATIONAL_DESTINATIONS.map((d) => (
           <li key={d.city}>
             <Link to={flightLink('Kathmandu', d.city.replace(/ \(.*\)/, ''))} onClick={toTop} className="group flex items-center gap-4">
-              <span className="grid h-[70px] w-[75px] shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#E6F2FD] to-[#CFE6FA] text-[#1A5FA8]"><Globe2 className="h-7 w-7" /></span>
+              <span className="grid h-[70px] w-[75px] shrink-0 place-items-center rounded-lg bg-gradient-to-br from-sky to-sky text-brand"><Globe2 className="h-7 w-7" /></span>
               <span className="min-w-0">
-                <b className="block text-[19px] font-extrabold text-ink group-hover:text-[#1A5FA8]">{d.city}</b>
+                <b className="block text-[19px] font-extrabold text-ink group-hover:text-brand">{d.city}</b>
                 <span className="block text-[14px] leading-snug text-ink-soft">From: Kathmandu · {d.how}</span>
               </span>
             </Link>
@@ -121,8 +121,8 @@ export function ExploreFlights() {
       <ul className="mx-auto mt-10 grid max-w-[1020px] gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {EXPLORE.map(({ Icon, h, p, cta, href }) => (
           <li key={h}>
-            <a href={href} onClick={go(href)} className="group relative block rounded-xl border border-[#BFDDF7] bg-white px-5 pb-5 pt-10 transition hover:shadow-card">
-              <span className="absolute -top-7 left-4 grid h-14 w-14 place-items-center rounded-full bg-[#EAF4FD] text-[#2A86D6]"><Icon className="h-6 w-6" strokeWidth={1.5} /></span>
+            <a href={href} onClick={go(href)} className="group relative block rounded-xl border border-[#BFDDF7] bg-surface px-5 pb-5 pt-10 transition hover:shadow-card">
+              <span className="absolute -top-7 left-4 grid h-14 w-14 place-items-center rounded-full bg-[#EAF4FD] text-brand-bright"><Icon className="h-6 w-6" strokeWidth={1.5} /></span>
               <b className="block text-[20px] font-extrabold text-ink">{h}</b>
               <span className="mt-1 block text-[15px] text-muted">{p}</span>
               <span className={`mt-3 inline-flex items-center gap-1 text-[14px] font-bold ${BLUE}`}>{cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
@@ -139,7 +139,7 @@ export function ExploreFlights() {
 export function AirlinesAndAirports() {
   return (
     <section aria-label="Airlines and airports" className={`${wrap} mt-12 grid gap-6 md:mt-16 lg:grid-cols-2`}>
-      <div id="airlines" className="scroll-mt-24 rounded-xl border border-line bg-white p-5 sm:p-6">
+      <div id="airlines" className="scroll-mt-24 rounded-xl border border-line bg-surface p-5 sm:p-6">
         <h2 className="text-[22px] font-extrabold text-ink">Airlines in Nepal</h2>
         <h3 className="mt-4 text-[13px] font-bold uppercase tracking-wider text-muted">Domestic</h3>
         <ul className="mt-2 divide-y divide-line">
@@ -151,7 +151,7 @@ export function AirlinesAndAirports() {
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">{INTERNATIONAL_AIRLINES.join(' · ')}</p>
         <p className="mt-3 text-[12px] text-muted">Airline networks change each season; we confirm current options when you enquire.</p>
       </div>
-      <div id="airports" className="scroll-mt-24 rounded-xl border border-line bg-white p-5 sm:p-6">
+      <div id="airports" className="scroll-mt-24 rounded-xl border border-line bg-surface p-5 sm:p-6">
         <h2 className="text-[22px] font-extrabold text-ink">Airports in Nepal</h2>
         <ul className="mt-3 grid gap-x-6 sm:grid-cols-2">
           {NEPAL_AIRPORTS.map((a) => (
@@ -187,7 +187,7 @@ export function FlightArticle() {
           <p className={p}>We can add an airport pickup, a hotel, a trek, a safari or a full holiday to your flights, so everything fits together and one local team looks after the whole journey.</p>
         </>
       )}
-      <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="mt-4 rounded-full bg-[#2A86D6] px-4 py-1.5 text-[13px] font-bold text-white hover:bg-[#1A5FA8]">{more ? 'Read less' : 'Read more'}</button>
+      <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} className="mt-4 rounded-full bg-brand-bright px-4 py-1.5 text-[13px] font-bold text-white hover:bg-brand">{more ? 'Read less' : 'Read more'}</button>
     </section>
   );
 }
@@ -206,7 +206,7 @@ export function FaqAccordion({ items, title = 'FAQ’s', id = 'faq' }: { items: 
             <li key={f.q}>
               <h3>
                 <button type="button" aria-expanded={on} aria-controls={`${id}-a-${i}`} onClick={() => setOpen(on ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left text-[17px] font-semibold text-ink hover:text-[#1A5FA8] sm:text-[19px]">
+                  className="flex w-full items-center justify-between gap-4 py-4 text-left text-[17px] font-semibold text-ink hover:text-brand sm:text-[19px]">
                   {f.q}
                   <ChevronDown className={`h-5 w-5 shrink-0 transition ${on ? 'rotate-180' : ''}`} />
                 </button>
@@ -229,7 +229,7 @@ export function FlightLinkLists() {
     <section aria-label="Flight links" className={`${wrap} mt-12 space-y-3 md:mt-16`}>
       <p className={row}>
         <b className="text-ink">Top Flight Routes – </b>
-        {all.map(([a, b], i) => <span key={a + b}>{i > 0 && ', '}<Link to={flightLink(a, b)} onClick={toTop} className="hover:text-[#1A5FA8] hover:underline">{a} To {b} Flights</Link></span>)}
+        {all.map(([a, b], i) => <span key={a + b}>{i > 0 && ', '}<Link to={flightLink(a, b)} onClick={toTop} className="hover:text-brand hover:underline">{a} To {b} Flights</Link></span>)}
       </p>
       <p className={row}><b className="text-ink">Domestic Airlines – </b>{DOMESTIC_AIRLINES.map((a) => a.name).join(', ')}</p>
       <p className={row}><b className="text-ink">International Airlines – </b>{INTERNATIONAL_AIRLINES.join(', ')}</p>
