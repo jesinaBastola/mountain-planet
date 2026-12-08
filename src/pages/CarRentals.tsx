@@ -7,6 +7,7 @@ import PageHeader from './PageHeader';
 import { WhatsAppButton } from '../components/WhatsApp';
 import { VEHICLE_ICON } from '../lib/icons';
 import { Reveal, SectionHead } from '../components/ui';
+import { useT } from '../i18n';
 
 const uses = [
   { Icon: Camera, h: 'Sightseeing', p: 'Full or half-day vehicles for Kathmandu Valley, Bhaktapur, Patan, Nagarkot and Pokhara.', msg: 'a vehicle for sightseeing' },
@@ -15,12 +16,12 @@ const uses = [
 ];
 
 export default function CarRentals() {
+  const tr = useT();
   useEffect(() => { document.title = 'Car Rentals & Transfers · Mountain Planet Nepal'; }, []);
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Car rentals & transport" title="Travel your way," accent="with a local driver." tone="bg-sky" img="/img/mustang.jpg" imgAlt="A road through the red cliffs of Mustang"
-        text="Vehicles with experienced local drivers for airport transfers, sightseeing, trekking trailheads and long road trips across Nepal." />
-      <BookingWidget initial="cars" overlap={false} title="Car rental enquiry" />
+      <PageHeader bg="/img/mustang.jpg" search={<BookingWidget initial="cars" overlap={false} portal title="Car rental enquiry" bare />} eyebrow={tr('nav.carRentals')} title={tr('page.cars.title')} tone="bg-sky" img="/img/mustang.jpg" imgAlt="A road through the red cliffs of Mustang"
+        text={tr('page.cars.sub')} />
 
       <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
         <SectionHead eyebrow="Our vehicles" tone="eyebrow-blue" title="Choose a" accent="vehicle" text="Every vehicle comes with a driver. Tell us your group size and route and we will confirm the right vehicle, availability and price." />
@@ -30,7 +31,7 @@ export default function CarRentals() {
             const tone = TONES[v.tone];
             return (
               <Reveal as="li" key={v.id} delay={(k % 3) * 0.06}>
-                <article id={v.id} className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift">
+                <article id={v.id} className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[28px] bg-surface shadow-card ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift">
                   <div className={`relative flex h-40 items-center justify-center overflow-hidden ${tone.bg.replace(' ring-1 ring-line', '')}`}>
                     {v.img ? <img src={v.img} alt={v.title} loading="lazy" className="h-full w-full object-cover" /> : (
                       <>
@@ -61,7 +62,7 @@ export default function CarRentals() {
               {ROAD_ROUTES.map((r) => (
                 <li key={r.from + r.to} className="flex items-center gap-3 py-3.5">
                   <span className="min-w-0 flex-1"><b className="block text-ink">{r.from} <span className="text-sky-deep">→</span> {r.to}</b><span className="text-sm text-muted">{r.good}</span></span>
-                  <a href={waLink(enquiryText(`a vehicle with driver: ${r.from} to ${r.to}`, { Date: '', Passengers: '' }))} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">
+                  <a href={waLink(enquiryText(`a vehicle with driver: ${r.from} to ${r.to}`, { Date: '', Passengers: '' }))} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">
                     <WhatsAppIcon className="h-4 w-4 text-[#1DA851]" /> Ask
                   </a>
                 </li>
@@ -70,7 +71,7 @@ export default function CarRentals() {
           </div>
           <div className="space-y-4">
             {uses.map(({ Icon, h, p, msg }) => (
-              <div key={h} className="flex flex-col gap-4 rounded-[26px] bg-white p-6 shadow-card ring-1 ring-line sm:flex-row sm:items-center">
+              <div key={h} className="flex flex-col gap-4 rounded-[26px] bg-surface p-6 shadow-card ring-1 ring-line sm:flex-row sm:items-center">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sage text-forest-deep"><Icon className="h-5 w-5" /></span>
                 <div className="flex-1"><h3 className="font-semibold text-ink">{h}</h3><p className="mt-1 text-sm text-muted">{p}</p></div>
                 <Link to={`/plan?msg=${encodeURIComponent(enquiryText(msg, {}))}`} className="inline-flex shrink-0 items-center rounded-full bg-canvas px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:text-forest-deep">Enquire</Link>

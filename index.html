@@ -5,16 +5,41 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content="Mountain Planet Nepal — Kathmandu-based travel company for treks, holiday packages, hotels, homestays, car rentals, flights and cultural journeys across Nepal." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#FFFFFF" />
-    <meta property="og:title" content="Mountain Planet Nepal · Treks, Tours & Himalayan Journeys" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1219" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Mountain Planet Nepal · Discover Nepal. Experience the Extraordinary." />
     <meta property="og:description" content="Treks, holidays, stays, transport and cultural journeys across Nepal, planned by one Kathmandu team." />
-    <meta property="og:image" content="/img/langtang.jpg" />
+    <meta property="og:image" content="/img/hero/tengboche-valley.jpg" />
+    <!--
+      Apply the saved theme and language before the page paints, so there is no flash of the wrong
+      theme and Arabic opens right-to-left straight away. Keys match src/lib/theme.tsx and src/i18n.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('mpn-theme');
+          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add('dark');
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mpn-lang');
+          if (l && /^(en|ne|hi|zh|ru|es|fr|ar|ja|ko|de)$/.test(l)) {
+            root.lang = l;
+            root.dir = l === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch (e) { /* storage blocked: defaults apply */ }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="/logo-full.webp" />
-    <link rel="preload" as="image" href="/logo-full-dark.webp" />
-    <link rel="preload" as="image" href="/img/langtang.jpg" />
-    <title>Mountain Planet Nepal · Treks, Tours &amp; Himalayan Adventures</title>
+    <!-- the opening animation assembles this logo, so fetch it first -->
+    <link rel="preload" as="image" href="/logo-full.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/img/hero/tengboche-valley.webp" />
+    <!-- until the app starts, show the opening animation's night sky instead of a blank white page -->
+    <style>
+      #root:empty { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 45%, #1d3557 0%, #13233a 38%, #070d18 75%, #03060c 100%); }
+    </style>
+    <title>Mountain Planet Nepal · Treks, Tours &amp; Himalayan Journeys</title>
   </head>
   <body>
     <div id="root"></div>

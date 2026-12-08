@@ -58,7 +58,7 @@ export default function Stories() {
         {trips.length > 2 && (
           <div className="no-scrollbar -mx-3 mb-6 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-5 sm:px-6">
             {trips.map((t) => (
-              <button key={t} onClick={() => setFilter(t)} className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition ${filter === t ? 'bg-forest-deep text-white' : 'bg-white text-ink ring-1 ring-line hover:ring-forest'}`}>
+              <button key={t} onClick={() => setFilter(t)} className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition ${filter === t ? 'bg-forest-deep text-white' : 'bg-surface text-ink ring-1 ring-line hover:ring-forest'}`}>
                 {t}
               </button>
             ))}

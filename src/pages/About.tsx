@@ -9,6 +9,7 @@ import { SERVICE_ICON } from '../components/Cards';
 import { WhatsAppIcon } from '../components/BookingWidget';
 import { Reveal, SectionHead } from '../components/ui';
 import { h2 } from '../lib/uiTokens';
+import { useT } from '../i18n';
 
 const expertise = [
   { Icon: Compass, h: 'Travel expertise', p: 'Treks from Poon Hill to the Everest Three Passes, peak climbing, cultural tours, wildlife safaris, adventure sports and helicopter flights.' },
@@ -18,6 +19,7 @@ const expertise = [
 ];
 
 export default function About() {
+  const tr = useT();
   useEffect(() => { document.title = 'About Us · Mountain Planet Nepal'; }, []);
   return (
     <div className="pb-8">
@@ -25,18 +27,18 @@ export default function About() {
       <section className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="topo mx-auto grid max-w-[1440px] items-center gap-10 overflow-hidden rounded-[32px] bg-canvas px-5 py-12 sm:rounded-[44px] sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:px-14 lg:py-16">
           <Reveal>
-            <p className="eyebrow">About us{COMPANY.founded && ` · Since ${COMPANY.founded}`}</p>
+            <p className="eyebrow">{tr('page.about.eyebrow')}{COMPANY.founded && ` · Since ${COMPANY.founded}`}</p>
             <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.03] tracking-tight text-ink sm:text-6xl">
-              Born beneath <em className="block font-normal italic text-forest-deep">the world’s highest peaks.</em>
+              {tr('page.about.title')}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{STORY.intro}</p>
-            <p className="mt-4 font-script text-3xl text-forest-deep">{COMPANY.tagline}</p>
+            <p className="mt-4 text-xl font-bold text-forest-deep">{COMPANY.tagline}</p>
           </Reveal>
           <Reveal delay={0.1} className="grid grid-cols-[1.2fr_1fr] gap-3 sm:gap-4">
             <img src="/img/people.jpg" alt="A Himalayan grandmother and child in traditional dress" className="aspect-[3/4] w-full rounded-[30px] object-cover shadow-card" />
             <div className="flex flex-col gap-3 pt-10 sm:gap-4">
               <img src="/img/bridge.jpg" alt="A trekker crossing a suspension bridge with prayer flags" className="aspect-[4/5] w-full rounded-[26px] object-cover shadow-card" />
-              <div className="rounded-[26px] bg-white p-5 shadow-card"><img src="/logo-full-dark.webp" alt="Mountain Planet Nepal logo" className="w-full" /></div>
+              <div className="rounded-[26px] bg-surface p-5 shadow-card"><img src="/logo-full-dark.webp" alt="Mountain Planet Nepal logo" className="w-full" /></div>
             </div>
           </Reveal>
         </div>
@@ -50,7 +52,7 @@ export default function About() {
           { Icon: Eye, h: 'Our vision', p: STORY.vision },
         ].map(({ Icon, h, p }, k) => (
           <Reveal key={h} delay={k * 0.08} className={`rounded-[28px] p-7 ${['bg-sage', 'bg-sky', 'bg-lavender'][k]}`}>
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-forest-deep shadow-card"><Icon className="h-5 w-5" /></span>
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-surface text-forest-deep shadow-card"><Icon className="h-5 w-5" /></span>
             <h2 className="mt-5 font-display text-2xl font-medium text-ink">{h}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{p}</p>
           </Reveal>
@@ -70,7 +72,7 @@ export default function About() {
               ))}
             </div>
             {(COMPANY.registration || COMPANY.memberships.length > 0) && (
-              <div className="mt-5 rounded-[22px] bg-white p-4 text-sm text-ink-soft ring-1 ring-line">
+              <div className="mt-5 rounded-[22px] bg-surface p-4 text-sm text-ink-soft ring-1 ring-line">
                 {COMPANY.registration && <p>{COMPANY.registration}</p>}
                 {COMPANY.memberships.length > 0 && <p className="mt-1">Member of {COMPANY.memberships.join(', ')}</p>}
               </div>
@@ -78,7 +80,7 @@ export default function About() {
           </Reveal>
           <ul className="grid gap-4 sm:grid-cols-2">
             {expertise.map(({ Icon, h, p }, k) => (
-              <Reveal as="li" key={h} delay={(k % 2) * 0.08} className="rounded-[28px] bg-white p-7 shadow-card ring-1 ring-line">
+              <Reveal as="li" key={h} delay={(k % 2) * 0.08} className="rounded-[28px] bg-surface p-7 shadow-card ring-1 ring-line">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sage text-forest-deep"><Icon className="h-5 w-5" /></span>
                 <h3 className="mt-5 font-display text-xl font-medium text-ink">{h}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p}</p>
@@ -97,7 +99,7 @@ export default function About() {
               const Icon = SERVICE_ICON[s.id];
               return (
                 <Reveal as="li" key={s.id} delay={(k % 3) * 0.06}>
-                  <Link to={s.to} className="group flex h-full items-start gap-4 rounded-[24px] bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-card">
+                  <Link to={s.to} className="group flex h-full items-start gap-4 rounded-[24px] bg-surface p-5 transition hover:-translate-y-0.5 hover:shadow-card">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sage text-forest-deep transition group-hover:bg-forest-deep group-hover:text-white"><Icon className="h-5 w-5" /></span>
                     <span><b className="block text-ink">{s.title}</b><span className="mt-1 block text-sm leading-relaxed text-muted">{s.text}</span></span>
                   </Link>
@@ -112,16 +114,16 @@ export default function About() {
       <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-8 rounded-[34px] bg-sky p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-sky-deep shadow-card"><Headset className="h-5 w-5" /></span>
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-surface text-sky-deep shadow-card"><Headset className="h-5 w-5" /></span>
             <h2 className={`mt-5 ${h2}`}>Customer support, <em className="font-normal italic text-sky-deep">person to person</em></h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">Talk to our team on WhatsApp or by email while you plan, and while you travel. Our office is at {CONTACT.address}.</p>
           </div>
           <div className="space-y-3">
-            <a href={waLink('Hello Mountain Planet Nepal, I have a question.')} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-[22px] bg-white p-4 shadow-card transition hover:-translate-y-0.5">
+            <a href={waLink('Hello Mountain Planet Nepal, I have a question.')} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-[22px] bg-surface p-4 shadow-card transition hover:-translate-y-0.5">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sage text-[#1DA851]"><WhatsAppIcon className="h-6 w-6" /></span>
               <span><span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted">WhatsApp</span><b className="text-ink">{WHATSAPP_DISPLAY}</b></span>
             </a>
-            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 rounded-[22px] bg-white p-4 shadow-card transition hover:-translate-y-0.5">
+            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 rounded-[22px] bg-surface p-4 shadow-card transition hover:-translate-y-0.5">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky text-sky-deep"><Mail className="h-6 w-6" /></span>
               <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted">Email</span><b className="text-ink [overflow-wrap:anywhere]">{CONTACT.email}</b></span>
             </a>
@@ -130,11 +132,11 @@ export default function About() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <p className="font-script text-4xl text-forest-deep">Ready when you are</p>
+        <p className="text-3xl font-bold text-forest-deep">Ready when you are</p>
         <h2 className={`mt-2 ${h2}`}>Let’s plan your Himalayan story</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/plan" className="inline-flex items-center gap-2 rounded-full bg-forest-deep px-7 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-forest">Plan a trip <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/stories" className="rounded-full bg-white px-7 py-4 font-semibold text-ink ring-1 ring-line transition hover:text-forest-deep">Read traveller stories</Link>
+          <Link to="/stories" className="rounded-full bg-surface px-7 py-4 font-semibold text-ink ring-1 ring-line transition hover:text-forest-deep">Read traveller stories</Link>
         </div>
       </section>
     </div>

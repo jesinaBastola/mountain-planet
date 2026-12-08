@@ -6,14 +6,15 @@ import PageHeader from './PageHeader';
 import { tours } from '../data/tours';
 import { ACTIVITY_TYPES } from '../data/activities';
 import { Reveal } from '../components/ui';
+import { useT } from '../i18n';
 
 export default function Activities() {
+  const tr = useT();
   useEffect(() => { document.title = 'Tours & Activities · Mountain Planet Nepal'; }, []);
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Tours & activities" title="Trek, explore," accent="and feel alive." tone="bg-lavender" img="/img/paragliding.jpg" imgAlt="A paraglider above Phewa Lake in Pokhara"
-        text="Trekking, sightseeing, cultural tours, wildlife safaris, paragliding, rafting and helicopter flights, all with licensed local guides." />
-      <BookingWidget initial="tours" overlap={false} title="Search tours and activities" />
+      <PageHeader bg="/img/hero/sarangkot-paragliding.jpg" search={<BookingWidget initial="tours" overlap={false} portal title="Search tours and activities" bare />} eyebrow={tr('nav.activities')} title={tr('page.activities.title')} tone="bg-lavender" img="/img/paragliding.jpg" imgAlt="A paraglider above Phewa Lake in Pokhara"
+        text={tr('page.activities.sub')} />
 
       <div className="mx-auto mt-20 max-w-7xl space-y-16 px-4 sm:px-6">
         {ACTIVITY_TYPES.map((a, k) => {
@@ -23,7 +24,7 @@ export default function Activities() {
             <section key={a.cat} aria-labelledby={`act-${k}`} className="grid gap-6 lg:grid-cols-[320px_1fr] lg:gap-10">
               <Reveal className="relative overflow-hidden rounded-[28px]">
                 <img src={a.img} alt="" loading="lazy" className="h-56 w-full object-cover lg:h-full" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night/80 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5 text-white">
                   <h2 id={`act-${k}`} className="font-display text-3xl font-medium">{a.title}</h2>
                   <p className="mt-1 text-sm text-white/85">{a.text}</p>
@@ -32,7 +33,7 @@ export default function Activities() {
               <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((t, i) => (
                   <Reveal as="li" key={t.slug} delay={i * 0.05}>
-                    <Link to={`/tour/${t.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-white shadow-card ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift">
+                    <Link to={`/tour/${t.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-surface shadow-card ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift">
                       <div className="overflow-hidden"><img src={t.img} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" /></div>
                       <div className="flex flex-1 flex-col p-5">
                         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-lavender-deep">{t.region}</p>

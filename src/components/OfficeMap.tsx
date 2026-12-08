@@ -11,9 +11,9 @@ export default function OfficeMap({ className = '' }: { className?: string }) {
   const q = encodeURIComponent(CONTACT.coords || CONTACT.address);
   const dir = (m: string) => `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=${m}`;
   return (
-    <div className={`overflow-hidden rounded-[28px] border border-line bg-white ${className}`}>
+    <div className={`overflow-hidden rounded-[28px] border border-line bg-surface ${className}`}>
       <iframe title="Mountain Planet Nepal office on the map" src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-60 w-full border-0 sm:h-72" />
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 text-sm text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-4 py-3 text-sm text-ink">
         <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-forest" /> {CONTACT.address}</span>
         <span className="flex flex-wrap items-center gap-2">
           <span className="font-semibold text-ink">Get directions:</span>
